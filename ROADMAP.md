@@ -9,6 +9,13 @@
 
 ---
 
+### Post-Chimera `CP0` / `CP1` Restructure (2026-12-01)
+- **Avoid 3-Way Sample-Size Collapse on `Rend-seq`/`Term-seq`:** Do **not** chop a single ~3,000-terminator *E. coli* genome into 3 splits (`DEV` ~1,000 would be underpowered in 9-df `L=64`!). Instead: (a) use a tight terminator window (`L <= 40`, `-35..+5`) + **1-df signed `WC+GU` + `GU-vs-AC` RNA-strandedness** contrast, AND (b) use **species-level holdout** (*E. coli* + *B. subtilis* `DEV`/`VAL_DEV` → *B. thetaiotaomicron* + *L. monocytogenes* `VAULT_FINAL`).
+- **Anti-Saturation Geometric Gate (Gate 3):** Replace raw "`>= 10` anti-diagonal pairs" with a strict **on-anti-diagonal vs. distance-matched off-anti-diagonal (`WC+GU`) enrichment contrast** + dominant `WC+GU` & `GU > AC` strandedness + 1-line distinct-3-mer/dinucleotide baseline.
+- **`CP0` Post-Filter `N`, `MDE_80%` & Live Download Verification:** Verify direct URLs/throughput for `PRJEB74343` / `Zenodo 10964193`, `PRJNA1037563`, `GSE95211`, and Tourancheau WGA in `CP0`, and enforce no vs-background rescue if within-genome `Native vs WGA` or `WT vs ΔnusA` `dd` is null.
+
+---
+
 ## Stage 1 — Zero-Rust Fast-Kill Funnel (`CP0` → `CP1`)
 
 ### Checkpoint `CP0` — Design, 3-Way Locked Splits & Real-Genome Null-Oracle Lock
@@ -61,3 +68,4 @@
 
 ## Changelog
 - **2026-12-01:** Initialized repository from `WEFT/adventures/META_PLAN.md` & `docs/BLUEPRINT.md` (`CP0` ready).
+- **2026-12-01 (Post-Chimera Update):** Added 6 universal `META_PLAN.md` §3.7 safeguards (`CP0` `N`/`MDE_80%`, mappability/repeat/3-mer baselines, anti-saturation geometric gate, live download check, first-line vault guard) + track-specific `CP0`/`CP1` restructures.

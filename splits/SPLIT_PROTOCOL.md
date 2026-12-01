@@ -2,6 +2,8 @@
 
 > **Mandatory Rule (`docs/META_PLAN.md` §3.3):** All three splits MUST be defined, generated deterministically, and SHA256-hashed during **`CP0`** *before* inspecting any positive discovery data. **`VAULT_FINAL` MUST remain untouched until `CP3` is explicitly signed off.**
 
+> **Post-Chimera Split Restructure (2026-12-01):** For `Rend-seq`/`Term-seq`, use **species-level holdout** (*E. coli*/*B. subtilis* in `DEV`/`VAL_DEV` → *B. thetaiotaomicron*/*L. monocytogenes* in `VAULT_FINAL`) rather than chopping a single 3k-terminator genome into thirds. Report exact post-filter $N_{\text{dev}}$ & `MDE_80%` in `CP0`.
+
 ## Planned Split Architecture (Populate Exact Counts & Hashes at `CP0`)
 - **`DEV`:** Dev bacterial strains (ZymoBIOMICS subset, 10 `PRJEB74343` dev MAG bins), odd 50-kb genomic blocks for `Rend-seq`/`Term-seq`, dev `IMG/VR` host genera.
 - **`VAL_DEV`:** Secondary dev strains/blocks for CP1–CP3 audit follow-ups.
