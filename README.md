@@ -1,8 +1,8 @@
-# WEFT-Microbe
+# WEFT-Microbe *(Closed at `CP1` — See [`KILL_REPORT.md`](KILL_REPORT.md))*
 
 **Bacterial Methylation Flanking Epistasis, Basecaller Auditing & Bacterial RNA 3'-End Structure**
 
-*Part of the broader [WEFT](https://github.com/ojr-projects/WEFT) (`v1.0.0`) research ecosystem. Initialized 2026-12-01 and reconfigured 2026-12-02 following Pass 0 & Pass 1 cross-model adversarial audits (`docs/audit/AUDIT_LOG.md`).*
+*Part of the broader [WEFT](https://github.com/ojr-projects/WEFT) (`v1.0.0`) research ecosystem. Initialized 2026-12-01, audited across Passes 0–3 (`docs/audit/AUDIT_LOG.md`), and **closed cleanly at `CP1` on 2026-12-02** with zero Stage-2 Rust engineering and `VAULT_FINAL` permanently sealed. See [`KILL_REPORT.md`](KILL_REPORT.md).*
 
 ---
 

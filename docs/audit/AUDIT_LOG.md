@@ -207,3 +207,93 @@ Required: divide the threshold by the number of orders scanned in each gate rule
 **Read by the audit subagent:** `HANDOFF_CP0.md`, `ROADMAP.md`, `pilot/gate3a_driver.py` in full; parts of `pilot/cp0_null_panel.py`, `pilot/cp0_splits_and_power.py`, `pilot/cp0_verify_prep.py`, `splits/SPLIT_PROTOCOL.md`, `AUDIT_STATE.md`, and all result JSONs. Its check scripts are outside the repo and not committed.
 **Not read by anyone in this pass:** `pilot/bact_prep.py`, `pilot/cp0_baselines.py` (body), `pilot/cp0_write_registry.py`, `pilot/cp0_loc_count.py`, `pilot/cp0_verify_datasets.py` and the `0e70382` document changes, the result Markdown files, `results/superseded_neon_draft/`, the `WEFT` Rust source.
 **Not checked:** the ten bug fixes other than the strand-partner fix; the baselines; the mask; Steers 5 and 6. These carry forward to the full `CP1` audit.
+
+---
+
+## Pass 3 — `CP1` kill-gate audit (2026-12-02)
+
+**Requested by:** O.J.R., full audit mode, via `docs/audit/HANDOFF_CP1.md`.
+**Commit audited:** `34cff21` (`CP1` snapshot, base `b7d2ff0`). The commit landed while I was reading the working tree; I confirmed afterwards that the files below are byte-identical in the commit. The handoff still carries a hash placeholder. SHA-256 prefixes of what I read: `pilot/cp1_gate1.py` `7f520eb353b3e6a4`, `pilot/cp1_gate3.py` `3d4a83ccc52e0689`, `results/cp1_gate1.json` `ccdc9c4f7c0b875b`, `results/cp1_gate3.json` `ecafb4565f72c6ad`, `docs/audit/HANDOFF_CP1.md` `e3b8bc2351168b3a`. If the commit differs from these, this pass does not cover it.
+**Outcome:** the three gate verdicts stand as pre-registered. Gate 3 is killed. Arm 1A fails. Arm 1B passes its rule, and still passes against a fairer baseline, but the handoff's description of what was found is not supported: the "G×G epistasis" is mostly a scale artefact, and the headline gain is mostly a simple G-content effect. 3 new `[BLOCKING]`, 3 new `[WORDING]`.
+**On the question put to me (does Arm 1B clear for `CP2`?):** the gate is passed, so the track is not killed by its rule. But `CP2` as defined is a Rust engine build for interaction testing, and this finding does not need one: a 91-parameter additive model on the log scale reproduces most of it. I recommend against starting `CP2` as written. Go / Pivot / Kill is O.J.R.'s call; options are set out at the end.
+
+**Evidence marks.** `[me]` I ran or read it in this pass. `[handoff]` builder's claim, not re-checked. `[inference]` reasoning, not measured.
+
+### Prior steers
+
+| Steer | Status | Basis |
+|---|---|---|
+| 3 | `VERIFIED_CLOSED (Fable)` | Antisense clause removed from the kill rule and reported descriptively only; matched intergenic background built 1:1 within GC tertile × replichore (`pilot/cp1_gate3.py:162-300`) `[me]`. |
+| 4 | `VERIFIED_CLOSED (Fable)` | `ROADMAP.md:33` and `splits/SPLIT_PROTOCOL.md:25` now state that the archive contains the 24 vault-species tracks, unextracted `[me]`. No vault data file exists under `data/` `[me, file search]`. |
+| 5 | `VERIFIED_CLOSED (Fable)` | R10.4.1 and journal claims removed; pore chemistry stated as unknown; the private-assembly `ecoli` strain dropped `[me, document search]`. "Dorado 0.5.0" and the BioProject are attributed to a companion repository README that I did not fetch. |
+| 6 | `VERIFIED_CLOSED (Fable)` — moot for 1A | Arm 1A failed, so its residual wording points no longer matter. Arm 1B anchors and the "outside `-4..+4`" definition are implemented through the matched-offset list (`pilot/cp1_gate1.py:45`, `485-492`) `[me]`. |
+| 10 | Accepted, not verified | The mask was not re-run in any pass. It determines which Arm 1B rows exist. |
+| 16 | `VERIFIED_CLOSED (Fable)` | `k12` loads `NC_000913.2` (`pilot/cp0_splits_and_power.py:289-292`); loaders abort below 99.9% reference-base match (`:222`, `:275`) `[me]`. I reproduced the `k12` 9-mer baseline R² on thinned `DC3000` from the cached rows: 0.0737 `[me]`. |
+| 17 | `VERIFIED_CLOSED (Fable)` | Both `CP1` scripts read the tier from the `CP0` output and raise on a wider scan (`pilot/cp1_gate1.py:48-63`, `pilot/cp1_gate3.py:62-76`, `:339`) `[me]`. |
+| 18 | `VERIFIED_CLOSED (Fable)` with a caveat | Threshold is 0.05 divided by the number of orders scanned `[me]`. The deployment-size null ran, but at 50 replicates it is inconclusive: 5 of 50 at either order (0.10, interval 0.033–0.218), and 0.20 at the unadjusted threshold `[me, from JSON]`. That is not evidence the error rate holds. It does not affect the Arm 1B verdict, whose effects are far beyond any threshold. |
+
+Not examined in any pass: nine of the ten `CP0` bug fixes, the `CP0` baselines script body, `pilot/bact_prep.py`. Most are now moot because the arms they served are dead; the ones Arm 1B depends on (mask, thinning) are listed under Steer 10.
+
+### Gate verdicts
+
+**Gate 3 — `KILL` stands.** Sub-gate 3A requires all three contrasts at `p_adj <= 0.05`; observed 0.086, 0.154, 0.661 `[me, from JSON and results Markdown]`. Sub-gate 3C: three order-1 positions on *E. coli*, held-out `ΔR²` on *B. subtilis* −0.015 against a cut-off of +0.03. Sub-gate 3B was aborted at `CP0`. I read the 3A routine and the contrast code; I did not line-read the 3C routine.
+
+**Gate 1 Arm 1A — `FAIL` stands.** Seven Dorado hits, two meeting the cross-platform and knockout conditions (need three); both are inside the motif's `N6` spacer. The strongest hit (offset +12) persists in the knockout and does not agree with PacBio, which is what a caller artefact looks like `[me, from results Markdown]`. I did not line-read `run_arm_1a`.
+
+**Gate 1 Arm 1B — `PASS` stands by its rule.** 22 order-1 offsets and 222 order-2 pairs replicate on `DC3000`; held-out `ΔR²` 0.443 over the `k12` 9-mer baseline `[me, from JSON]`. The pass does not depend on the weak baseline: with a 9-mer table fitted on `Psph` instead (same species as the test strain), the baseline rises only to 0.113–0.117 and every model below still clears +0.01 by a wide margin `[me]`.
+
+### What Arm 1B actually found (my own check)
+
+Script: `audit_1b.py`, kept outside the repo; it reads only `data/cache/cp0_rows_1b.npz` (`Psph`, `DEV`) and `cp0_rows_1b_val.npz` (`DC3000`, `VAL_DEV`). Every model is fitted on thinned `Psph` rows and scored once on the 57,854 thinned `DC3000` rows. Held-out R²:
+
+| Model (parameters) | On `k12` 9-mer | On `Psph` 9-mer | No 9-mer |
+|---|---:|---:|---:|
+| 9-mer baseline alone | 0.074 | 0.113 | — |
+| + count of G in ±15 nt, linear (1) | 0.263 | 0.278 | 0.206 |
+| + count of G, cubic (3) | 0.373 | 0.385 | — |
+| + G / GG / GGG composition up- and downstream (10) | 0.340 | 0.363 | 0.251 |
+| + additive per-position terms, 22 outer offsets (66) | 0.331 | 0.353 | 0.242 |
+| Additive per-position terms, all 30 offsets, raw scale (90) | — | — | 0.320 |
+| **Additive per-position terms, all 30 offsets, log scale (90)** | — | — | **0.457** |
+| Builder's model: 22 offsets + 249 pairs (2,307) | 0.517 `[handoff]` | — | — |
+
+Reading: the false-positive fraction on unmethylated DNA rises steeply and non-linearly with G content around the site (mean 0.014 at 3 G, 0.051 at 9 G, 0.46 at 15 G in the ±15 window; correlation 0.46) `[me]`. On the raw fraction scale an additive model reaches 0.32–0.35 and the 249 pairs lift it to 0.52. On the log scale an additive model with no pairs at all reaches 0.46. So most of what the pairs contribute is the curvature of a multiplicative response, not coupling between specific positions.
+
+### New steers
+
+**Steer 19 `[BLOCKING]` — "G×G epistasis" and "222 replicated pairwise interactions" are not supported as a finding.**
+Evidence in the table above: an interaction-free model on the log scale recovers about three quarters of the gap between the additive raw-scale model and the builder's 2,307-term model. Interactions measured on a raw proportion are expected whenever main effects multiply; `WEFT v1.0.0` itself provides a latent-scale input (`--score-input`) for this reason, and it was not used. What remains after the scale change (0.46 against 0.52) may be real coupling or may be the inner 9-mer context; nothing run so far separates them.
+Required before any `CP2` work or any write-up: remove "epistasis" and the interaction count as findings from the handoff, `ROADMAP.md` and `AUDIT_STATE.md`; if Arm 1B continues, re-run it on a latent scale (binomial counts with Fisher weights) against a log-additive per-position baseline, with the pass threshold written down first.
+
+**Steer 20 `[BLOCKING]` — The headline `ΔR² = +0.443` overstates what the method added.**
+A single number, the count of G within ±15 nt, gives +0.19 on the same held-out rows, and three polynomial terms in it give about +0.30 `[me]`. The pre-registered baseline was only the 9-mer table, so the pass is valid, but the track's own rule (`AGENTS.md` §2.7d) is that a trivial composition baseline runs alongside. The handoff does this in its weaknesses section and then leads with the larger number everywhere else.
+Required: report the gain over the best simple baseline as the headline (by my numbers at most about +0.06 over a log-additive model; the builder's own figure is +0.083 over a composition model), with the +0.443 given as the pre-registered comparison.
+
+**Steer 21 `[BLOCKING]` — Key diagnostic numbers in the handoff and `ROADMAP.md` have no script or result file.**
+`0.43364`, `+0.3595`, `+0.0401`, `+0.0830`, the per-strain correlations `0.448` and `0.465`, and the residual quantile `0.73` appear in `HANDOFF_CP1.md` §4.1 (and `+0.0830` in `ROADMAP.md`) but in no file under `results/` and no script under `pilot/` `[me, text search]`. These are the numbers the Stage-2 recommendation rests on. This is the ad-hoc terminal metric failure `AGENTS.md` §2.6 forbids.
+Required: commit the script that produces them and its output, or delete them.
+
+**Steer 22 `[WORDING]` — Mechanism and generality claims go past the evidence.**
+"A major … failure mode in Dorado 0.5.0 6mA calling", "consistent with motor-protein / helicase-to-pore distance", and "present in all three strains" should be cut back. What was measured: plus-strand A sites only; two strains of one species (*P. syringae*) for fit and test, with `k12` used only to build the baseline; one laboratory's WGA libraries; pore chemistry unknown; no native-DNA or second-platform check at these sites. A library or amplification artefact has not been excluded, and whether this context effect is already documented was not checked `[inference]`.
+
+**Steer 23 `[WORDING]` — The Gate 3 kill must be reported as a limit of the method, not of the biology.**
+Sub-gate 3A is a positive control for hairpins known to be there; it missed (`p_adj` 0.086 on the main contrast, with the conjunction of three contrasts required). That says the fixed-offset readout lacks power at 1,348 terminators, as the Pass 0 jitter estimate anticipated. A simple 3-mer baseline separates the same windows from background with AUC 0.72. `KILL_REPORT.md` should say this, and should note that the two strongest 3C positions had similar base effects in both species (r 0.79, 0.73) without improving prediction.
+
+**Steer 24 `[WORDING]` — Two provenance statements cannot be shown.**
+"Pre-named `max_order=2`" for Arm 1B: the tier allowed order 3, and the text naming order 2 entered `ROADMAP.md` in the same uncommitted edit as the result `[me, diff against b7d2ff0]`. Say "chosen" unless an earlier record exists. And "consistent with sampling noise" for the deployment-size null should read "inconclusive at 50 replicates" (see Steer 18).
+
+### Options for O.J.R.
+
+1. **Close the track.** `KILL_REPORT.md` for Gate 3 and Arm 1A, with Arm 1B recorded as a side observation (false-positive 6mA calls on amplified DNA rise steeply with nearby G content, beyond the 9-mer window), stated at the strength in Steer 22.
+2. **One bounded follow-up before deciding** (my recommendation if Arm 1B is to be kept): the latent-scale re-run in Steer 19, a check of native DNA at non-motif sites in the same strains, and a literature check, all on `DEV` / `VAL_DEV`. No Rust. Then decide.
+3. **Proceed to `CP2` as written.** Not recommended: nothing found so far needs the Stage-2 engine.
+
+`DC3000` has now been used to score many models, by the builder and by me in this pass. It is spent as a validation set for Arm 1B; any confirmation would have to be the single vault run on the two sealed strains.
+
+### Scope declaration
+
+**Read in full:** `docs/audit/HANDOFF_CP1.md`, `results/cp1_gate1.md`.
+**Read in part:** `pilot/cp1_gate1.py` (lines 44–72, 335–376, 456–628); `pilot/cp1_gate3.py` (lines 196–300 and guard/tier lines by search); `pilot/gate3a_driver.py` (lines 60–120); `pilot/cp0_splits_and_power.py` (lines by search for the reference fix and assertions); `results/cp1_gate3.md` (sections 1–2); `results/cp1_gate1.json` and `results/cp0_splits_and_power.json` (Arm 1B fields); the `ROADMAP.md` diff lines mentioning Arm 1B.
+**Not read:** `run_arm_1a`, `run_arm_1b_shuffled_null`, `run_subgate_3c`, `pilot/bact_prep.py`, `pilot/cp0_verify_prep.py`, `pilot/cp0_baselines.py`, the refreshed `CP0` result files other than the fields named, the full diffs of `ROADMAP.md`, `docs/BLUEPRINT.md`, `AUDIT_STATE.md`, `splits/SPLIT_PROTOCOL.md`; anything in `WEFT`.
+**Ran:** `audit_1b.py` as described; text searches; a file-name search of `data/` for vault files. I did not run the `weft` binary or re-run the builder's scripts.
+**Not verified:** the mask and thinning that select the Arm 1B rows; that `Psph` and `DC3000` share no near-identical regions that would ease transfer (they are the same species); the builder's 0.517.
