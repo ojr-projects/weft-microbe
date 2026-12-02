@@ -80,3 +80,78 @@ Recorded by the auditor at O.J.R.'s direction. Steers not listed here keep the a
 **Not read:** `.gitignore`, `LICENSE`; the rest of `docs/DEV_INSIGHTS.md`; `WEFT/rust/src/count.rs`, `eb.rs`, `gpd.rs`, `hoeffding.rs`, all Rust tests; all other `WEFT` docs, benchmarks, pilot and paper files; `weft-chimera` (absent).
 **Not run:** the `weft` binary (not built in this checkout). No data was downloaded.
 **Subagents:** four research subagents (methylation pillar, RNA pillar, phage pillar, binary capability). Their web findings are marked `[agent-web]`; the binary-capability findings I rely on were re-read by me in the source and are marked `[code]`.
+
+---
+
+## Pass 1 — Pre-`CP0` reconfiguration check (2026-12-02)
+
+**Requested by:** builder prompt relayed by O.J.R.; no `HANDOFF_CP0.md` (this is a design-level re-check before `CP0` execution, not the `CP0` audit).
+**Commit audited:** `weft-microbe` @ `49efa3c` (diff from `4e0011d`); `WEFT` @ `587df09`, unchanged.
+**Outcome:** 5 Pass 0 steers closed (7, 8, 11, 12, 13). 3 verified at design level and held open only for `CP0` execution evidence (1, 2, 10). 4 remain open with design residuals (3, 4, 5, 6). 2 new `[BLOCKING]` steers (14, 15). Steer 9 waived by O.J.R.; not re-examined.
+**May `CP0` execution begin?** Yes for the parts no open item touches: building the frozen binary, fetching null genomes, `bact_k50_mask`, duplex collapse, the `continuous`-mode null panel, and Pillar 1 / 2A split hashes. The Gate 3 permutation driver, anything for Sub-gate 3B, and the thinning rule should not be coded until the document fixes under Steers 3, 14 and 15 are made; all are short text changes. I do not need to re-check those fixes before work starts; I will verify them at `HANDOFF_CP0.md`.
+
+**Two corrections to my own Pass 0 text.** Both were followed faithfully by the builder and both are wrong:
+- Steer 3 asked for antisense-strand windows as a negative control that must fail. A Watson–Crick stem is complementary on both strands, so the antisense window keeps the same Watson–Crick enrichment; only G·U pairs change (to A·C). See Steer 3 below.
+- Steer 6 listed a methyltransferase knockout as a control for missed calls. Knockout DNA is unmethylated at the motif, like WGA, so it shows false positives and motif specificity, not missed calls at methylated sites. See Steer 6 below.
+
+**Evidence marks.** `[doc]` read in the repo at `49efa3c`. `[live]` I fetched the public record myself in this pass (Zenodo record API and first lines of three development-split files; GEO supplementary file lists and the first lines of one wild-type file). `[inference]` reasoning or recalled biology, not checked.
+
+### Verification of Pass 0 steers
+
+**Steer 1 — design verified; stays `OPEN` until the null panel is run.** The passing arm is now the binary's row-level permutation on collapsed, thinned, stratified rows; oracle-fails are the same binary with one safeguard off; the panel covers every mode a gate uses and deployment-shaped units `[doc]`. Two points for the `CP0` implementation: the duplicated-row oracle must build its null so the dependence is real (assign the value per duplex, then duplicate), and the strength of any planted imbalance must be reported, not tuned silently until the arm fails. The cost of the thinning is raised separately as Steer 14.
+
+**Steer 2 — design verified; stays `OPEN` until the oracle-fail is run.** Duplex collapse and non-overlap are mandated in the extractor spec `[doc]`.
+
+**Steer 3 — `OPEN`; four residuals.**
+(a) *Antisense negative control (my error).* `ROADMAP.md` and `BLUEPRINT.md` §5 require antisense windows to fail enrichment, and Sub-gate 3A failing kills Gate 3. As reasoned above, antisense will not fail on complementarity `[inference]`, so the gate as written can kill a correct result. Fix: use antisense only for the strandedness contrast, where the `GU > AC` sign should reverse; keep random-intergenic windows as the negative for enrichment.
+(b) *The driver's null is not stated.* Sub-gate 3A is a one-sample claim about terminator windows; there is no label or score to permute. The documents say "permutation-calibrated" without saying what is permuted `[doc]`. State it before coding (for example terminators vs matched intergenic windows as two groups, or within-stratum shuffling of one position across windows).
+(c) *The 3A contrast is one sentence naming two different controls* (distance-matched off-diagonal pairs, and non-complementary pairs at the same offsets) `[doc]`. Write the formula, and define which offset pairs count as "on" given that the stem position varies between terminators.
+(d) *The three exempted contrasts changed.* O.J.R.'s exception as recorded named signed `WC+GU`, `GU-vs-AC`, and on- vs off-anti-diagonal; the documents now list `WC+GU` on- vs off-diagonal, `GU-vs-AC`, and a composition-matched contrast `[doc]`. Still three, and the third is what Pass 0 asked for, so I read this as within the exception; flagged so O.J.R. can object.
+Closed parts: single window `L = 40`; "`STREME` finds 0" and "0 hits" pass rules removed; held-out set named for Sub-gate 3C; `BacTermFinder` excluded. The "22 bacterial species" figure in `BLUEPRINT.md` §1C has no source in the repo.
+
+**Steer 4 — `OPEN`; one residual plus pending `CP0` numbers.** Per-pillar rules, same-assay vault species and null-panel disjointness are now consistent, and the four GSM accessions in `SPLIT_PROTOCOL.md` match the species in the verification output `[doc]`. Residual: Pillar 2A uses the whole *B. subtilis* genome as `VAL_DEV`, including the 100-kb blocks that Pillar 2B seals as `VAULT_FINAL`, which breaks the file's own "Zero Vault Overlap Rule" (same terminator sequences, wild-type efficiency seen before the vault opens) `[doc]`. Restrict Pillar 2A's *B. subtilis* rows to blocks `mod 5 ∈ {0,1,2}` or state and justify an exception. Hashes, post-filter `N` and `MDE_80%` are pending as the builder says.
+
+**Steer 5 — `OPEN`; the script is real but the documents claim more than it checked.**
+`pilot/cp0_verify_datasets.py` is committed, its outputs match what I see live, and it correctly identifies `GSE147611` as RNET-seq. It checks existence, organism names, file names, sizes and a 512 KiB speed probe. It does not open any file or establish the following, all of which the documents state as verified:
+- *Pore chemistry.* "Dorado R10.4.1" appears in four documents. The Zenodo record has an empty description, no related identifiers and no notes `[live]`; nothing in the script or its output supports R10.4.1. This was the one check Pass 0 asked for on this record. Same for BioProject `PRJNA1119015`, "*Nat Commun* 2025", and the species behind `BC` and `kp`.
+- *Subset size.* "~3.4 GB" is not written by the script. The per-file sizes listed in `BLUEPRINT.md` §3 sum to about 4.8 GB (about 3.3 GB without the vault strains) `[doc, my arithmetic]`. A hand-computed number in a "verified" section is the provenance failure `AGENTS.md` §2.6 forbids.
+- *Reference sequences.* The `ecoli` files use contig names from a private assembly (`ecoli1_980_2_tig00000001_pilon…`), not a public accession `[live]`. Without that FASTA there are no flanking windows for this strain. `Psph` (`NC_005773.3`) and `k12` (`NC_000913`) are public. The other three strains were not checked.
+- *PacBio content.* The `_SMRT.gff` files are `ipdSummary` detections with `IPDRatio`; `frac` appears only in the small `_m6A.gff` call files `[live]`. If undetected positions are absent, the PacBio value is missing exactly where methylation is weak, which matters for the Gate 1A replication test `[inference]`.
+- *Sub-gate 3B outcome.* See Steer 15.
+Good news from the same probe: the Dorado files are per-site bedMethyl with coverage and fraction `[live]`.
+Required: extend the script to record what it can (first lines and column count of one development-split file per type, contig names, a computed subset total), and either find a citable source for chemistry and strain identity or reword the documents to "not stated on the record".
+
+**Steer 6 — `OPEN`; contrast restated correctly, criteria still loose.**
+Closed parts: `continuous` mode on a per-site difference; the limits of the WGA contrast are stated plainly; `audit-caller` has a baseline and a kill condition; variance and `MDE_80%` are scheduled for `CP0` `[doc]`.
+Residuals: (a) `BLUEPRINT.md` §1B.2 files the knockout under "Missed-Call Controls" (my error, above); it is a specificity control, and cross-platform replication is the only missed-call control in the plan. (b) The Arm 1A pass rule requires hits to attenuate in the `Psph` knockout, which cannot apply to `GATC` hits in `ecoli`; say whether the three hits are counted per strain or in total, and which conditions apply to which strain. `k12` has no PacBio file and cannot contribute to the replication clause `[doc]`. (c) Arm 1B does not say which positions are anchors, and "non-local/higher-order" is undefined; a full 9-mer lookup already contains every interaction inside `-4..+4`, so the natural definition is at least one position outside that window. (d) State what happens if `CP0` finds `MDE_80%` above any plausible effect: the arm is dropped before `CP1`, not run anyway.
+
+**Steer 7 — `VERIFIED_CLOSED (Fable)` @ `49efa3c`.** Gate 2 removed from all Stage-1 text `[doc]`.
+
+**Steer 8 — `VERIFIED_CLOSED (Fable)` @ `49efa3c`.** Gate 4 removed from Stage 1; O.J.R.'s ruling on host labels recorded `[doc]`.
+
+**Steer 10 — design verified; stays `OPEN` until implemented.** `bact_k50_mask` is defined `[doc]`. For the implementation: RefSeq GFFs do not reliably annotate prophages, so say how prophage intervals are obtained or drop the word; and say how "replichore" is assigned for the linear *S. coelicolor* chromosome, plasmids, and the two-chromosome *V. natriegens*.
+
+**Steer 11 — `VERIFIED_CLOSED (Fable)` @ `49efa3c`.** The Pass 0 phrases are gone; hairpin recovery is labelled a positive control; scores and odds removed `[doc]`. The new over-statement ("every accession, file format, size … live-verified") is carried under Steer 5.
+
+**Steer 12 — `VERIFIED_CLOSED (Fable)` @ `49efa3c`.** Blueprint §2 and §5 now follow the roadmap's checkpoints `[doc]`.
+
+**Steer 13 — `VERIFIED_CLOSED (Fable)` @ `49efa3c`.** Log path fixed in `META_PLAN.md`; `/home/oliver` paths replaced in the track documents `[doc]`.
+
+### New steers
+
+**Steer 14 `[BLOCKING]` — 5-kb thinning caps `N` below the plan's own floor.**
+"At most one site per 5-kb block" limits any single-genome analysis to genome length ÷ 5 kb: roughly 900–1,200 rows for the *E. coli* and *Pseudomonas* strains, and about 300 for the Pillar 2B `DEV` blocks (40% of a 4.2 Mb genome, less buffers) `[inference, my arithmetic]`. `AGENTS.md` §2.7 forbids blind whole-matrix scans at `N_dev < 2,000`, yet Gates 1A, 1B and 3B are written as open scans over orders 1–3. The fix for Steer 1 has therefore produced the post-filter `N` collapse that `META_PLAN.md` §3.7.1 exists to prevent. The 5-kb figure itself has no measured basis.
+Required, in the documents before the extractor is finalised: (a) choose the thinning distance from the measured spatial autocorrelation of the outcome on null or WGA data, with the rule fixed in advance; (b) state what each gate does if thinned `N_dev < 2,000` (a small set of pre-named low-order contrasts, or the arm is dropped); (c) for Arm 1B, say which rows fit the 9-mer baseline and which are tested, since a 262,144-cell table cannot be fitted on thinned rows.
+
+**Steer 15 `[BLOCKING]` — Sub-gate 3B has no outcome variable in its named dataset, and its pass rule is too easy.**
+`GSE188366` supplies one file per sample of called 3'-end positions with a height (7,447 rows in the first wild-type replicate) and no read coverage `[live]`. Termination efficiency needs read-through, so `ΔTE` cannot be derived from these files. `GSE154522` does have coverage, but it has no `Δrho` strain and is assigned to `VAL_DEV` `[live + doc]`.
+The pass rule is "`>= 1` calibrated interaction" across three perturbations (`ΔnusA`, `Δrho`, `ΔnusG`) with no correction across them, no statement of which orders count, and no baseline `[doc]`. A single-position effect at the U-tract would pass, and weak U-tracts in NusA-dependent terminators are already published `[inference]`.
+Required: name the outcome and its source (a published efficiency table, verified by the script, or a defined derivation from data that has coverage); pre-register one primary perturbation or correct across the three; state which orders count; and add the hairpin-energy plus U-tract baseline that Sub-gate 3C already uses.
+
+### Scope declaration
+
+**Read in full:** `ROADMAP.md`, `AUDIT_STATE.md`, `README.md`, `docs/BLUEPRINT.md`, `splits/SPLIT_PROTOCOL.md`, `pilot/cp0_verify_datasets.py`, `results/cp0_dataset_verification.md`; the diffs of `AGENTS.md` and `docs/META_PLAN.md`.
+**Read in part:** `results/cp0_dataset_verification.json` (Zenodo file list and metadata fields, GEO series fields, `GSE188366` sample list; RefSeq probe entries not inspected beyond the Markdown table).
+**Not read:** unchanged parts of `AGENTS.md` and `docs/META_PLAN.md`; `docs/DEV_INSIGHTS.md`, `CLAUDE.md`, `.gitignore`, `LICENSE`; anything in `WEFT` (unchanged since Pass 0).
+**Live checks I ran (read-only, nothing saved in the repo):** Zenodo record `15165726` metadata; first 1.5 KB of `Psph_WT_dorado.bed`, `Psph_WT_SMRT.gff`, `Psph_WT_m6A.gff`, `ecoli_WT_6mA.bed`, `k12_dorado.bed` (all development-split strains); GEO file lists for `GSE188366`, `GSE154522`, `GSE95211`; first lines and row count of `GSM5678284_WT_1_Term-ends.bedgraph.gz`. No vault-strain file was opened. I did not re-run the builder's script (it overwrites committed outputs) and did not run the `weft` binary.
+**Not verified by anyone yet:** pore chemistry of the Zenodo calls; reference assemblies for `ecoli`, `DC3000`, `BC`, `kp`; whether a published termination-efficiency table exists for `GSE188366`.
