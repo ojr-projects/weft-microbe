@@ -1,91 +1,129 @@
-# Adventure 06 — `WEFT-Microbe`: Microbiome Epigenomics, Basecaller Auditing, Non-CRISPR Phage Defense Evasion & Bacterial RNA Structure
+# Adventure 06 — `WEFT-Microbe`: Bacterial Methylation Flanking Epistasis, Basecaller Auditing & Bacterial RNA 3'-End Structure
 
-> **Overall Moonshot Score: 8.0 / 10 (Strongest Sovereign Peer-Reviewed Lead for Oliver — Home-Turf Microbiome Domain!)**  
-> **Origin:** Comsequent's #1 winning real-data regime (`docs/DEV_INSIGHTS.md` §0: bacterial methylation) + Oliver's home-turf research domain (`docs/comms_strategy.md` line 95).  
-> **Standing Constraint Respected:** **ZERO CRISPR-Cas analyses** (strictly non-CRISPR microbial/phage systems: RM Types I–IV, BREX, DISARM, CBASS, Thoeris, pAgo, `cos`/`pac`/`attB`, `Term-seq`/`Rend-seq`).
-
----
-
-## 1. The Honest Competitive Landscape (2024–2026)
-
-### A. Where Existing Tools Already Crush Us (DO NOT COMPETE HERE)
-- **Vanilla Type II/III/I de novo consensus methylation calling in ONT/PacBio:** **`Nanomotif`** (Heidelbach & Albertsen 2024/2025; processes 490 MAG bins in minutes), **`MicrobeMod`** (v1.5+ down to 10× R10.4.1), **`modkit motif search`**, **`MultiMotifMaker`**. Do **not** compete on `GATC`/`CCWGG` F1 — sit *downstream* of `modkit`/`Nanomotif`.
-- **Unanchored bacterial TF PWM discovery:** `STREME`/`MEME` (already proven a losing regime in `DEV_INSIGHTS.md` §0 & §8.1).
-- **Single-sequence MFE terminator scoring:** `RNAfold`/`Infernal`/`BacTermFinder` — **audit them** with `weft continuous`, don't replace them.
-
-### B. The #1 Hostile-Reviewer Trap — Turned into a Superpower!
-> **Basecaller & Kinetics Sequence-Context Confound:** Both ONT Dorado (5–9-mer pore windows) and PacBio SMRT kinetics (IPD) carry strong ±4–5 bp flanking measurement bias. Naive `weft continuous` on raw `%mod` around `GATC` will be dismissed as basecaller artifact.
-
-**Three ways ONLY WEFT defeats this trap:**
-1. **Exact Stratified `dd` (`Native vs. WGA` & `Condition A vs. B` on the same genome):** Cancels static pore/polymerase k-mer bias identically inside $S \times 2 \times 2 \times 4^k$ IPF.
-2. **Cross-Platform Biophysical Orthogonality (ONT R10.4.1 $\cap$ PacBio HiFi):** Pore ionic current and polymerase kinetics have orthogonal sequence artifacts; any flanking order-1/2/3 modifier replicating in sign across both platforms on the same strain is provably biological.
-3. **Flip the Trap into Infrastructure (`weft-microbe audit-caller`):** Running `weft continuous` on WGA (0% mod) and *in vitro* M.SssI/M.EcoGII (100% mod) controls produces the **first FWER-calibrated higher-order error-interaction audit of Dorado/`modkit` and PacBio basecallers**!
-
-### C. Four Things NO Existing Microbial Tool Can Do
-1. **Continuous Flanking Epistasis & Non-Greedy Bipartite/Multi-MTase Deconvolution:** Lock a core (`--matched-offsets`) and test continuous read-depth-weighted `%mod` (stratified by `CDS_frame × GC × replichore`) to discover higher-order flanking modulators of partial/distributive methylation (Dam, Dcm, CcrM, inverting `hsdS`), cross-gap Type I `TRD1 ↔ TRD2` couplings across `N_4..N_9`, and negative log-OR mutual exclusivity deconvolving overlapping MTases in metagenomic bins.
-2. **Exact Stratified `dd` for Non-CRISPR Phage–Host Defense Evasion (`IMG/VR` × `GTDB` × `DefenseFinder`):** Contrasts `(Phage vs. Cognate Host) × (Defense+ vs. Defense- Host)` stratified by taxon, GC, and CDS frame — isolating selective depletion of **Type I bipartite pairs, BREX, DISARM, and flanking cleavage contexts** invisible to 1D Markov $O/E$ ratios.
-3. **Zero-Marginal Bacterial RNA Hairpins & `RNAfold` Residual Auditing (`Rend-seq`/`Term-seq`):** Anchored at exact 3'-OH termination sites, Rho-independent terminator stems light up as crisp Watson–Crick anti-diagonals ($i + j = c$) invisible to `STREME`, plus causal **`WT vs. ΔnusA` / `Δrho` `dd`**, cross-phylum (*E. coli* vs. *B. subtilis* vs. *Bacteroides*) `dd`, and `RNAfold`/`BacTermFinder` residual audits on quantitative termination efficiency (`TE`).
-4. **Anchored Translation Initiation & SD-Less *Bacteroides* `dd`:** Start-codon-anchored cross-phylum `dd` contrasting canonical Shine–Dalgarno (*E. coli*/*B. subtilis*) against SD-independent gut anaerobes (*Bacteroides*), plus auditing `OSTIR`/RBS calculators.
+> **Origin:** Comsequent's strongest anchored real-data regime (`docs/DEV_INSIGHTS.md` §0: bacterial methylation) + Oliver's microbiome research domain.
+> **Scope (Post-Pass-0 Reconfiguration, 2026-12-02):** Stage 1 focuses strictly on **two anchored pillars** — **Pillar 1 (Bacterial 6mA Flanking Epistasis & Basecaller Auditing)** and **Pillar 2 (Bacterial RNA 3'-End Structure, Factor Perturbation & Terminator Model Auditing)**. De novo motif-calling F1 benchmarking (former Gate 2) and unanchored phage restriction-site avoidance (former Gate 4) have been **removed from Stage 1** following Pass 0 audit steers (Steers 7–8).
+> **Standing Constraint:** **ZERO CRISPR-Cas real-data analyses** (no Cas9/Cas13/PAM/editing mechanics). *(Per O.J.R. Pass 0 triage, if any future post-Stage-1 work uses host labels derived from CRISPR spacer matches, that does not breach this rule.)*
 
 ---
 
-## 2. Use WEFT As-Is vs. Specialized Engine (`WEFT-Microbe`)
+## 1. Competitive Landscape & Hypotheses (Untested Pre-`CP1`)
 
-### A. Works Out-of-the-Box Today (`weft v1.0.0`)
-A 5 Mb bacterial genome (~20k–40k `GATC` sites, ~2k–5k `Term-seq` 3'-ends) runs in **milliseconds** on `weft v1.0.0` (`L <= 64` fits Type I bipartite motifs + ±20 bp flanks, phage `cos`/`pac`/`attB` junctions, TSS/RBS windows, and `Native vs. WGA` / `WT vs. ΔnusA` `dd`).
+### A. Where Existing Tools Already Perform Well (Out of Scope)
+- **De novo consensus methylation motif calling in ONT/PacBio:** **`Nanomotif`**, **`MicrobeMod`**, **`modkit motif search`**, **`MultiMotifMaker`**. We do **not** compete on de novo motif-calling F1 (former Gate 2 deleted); `weft-microbe` sits *downstream* of per-site basecaller/kinetics calls on already-known or pre-called motifs.
+- **Unanchored bacterial TF PWM discovery:** `STREME`/`MEME` (`DEV_INSIGHTS.md` §0 & §8.1).
+- **Single-sequence MFE terminator folding / classification:** `RNAfold`/`Infernal`/`BacTermFinder` — our goal is to **audit their residuals** on quantitative termination efficiency (`TE`), not to replace them.
 
-### B. Five Strictly Justified Extensions (`WEFT-Microbe`)
-1. **`L <= 128` bp Packing (`[u64; 4]`) + Banded Order-3 (`--max-span 40`):** Needed for Rho-independent terminators + upstream A-tracts (`-55..+5`) and riboswitches (`70–110 nt`).
-2. **Duplex Palindrome Collapse (`--rc-sym`) & Paired Hemimethylation Mode (`y_+ - y_-`):** Prevents duplicating `+` and `-` strands of palindromic `GATC`/`CCWGG` (which violates permutation independence!), doubles power, and isolates strand-specific replication-fork hemimethylation.
-3. **Small-$N$ Tarone Guard (Orders 1–2) & Spatial-Block / Circular-Genome Permutations (`--block-col`):** Prevents HASTUR §8.1 small-$N$ blowups on rare Type I motifs / phages ($N = 25\text{–}150$) and kills `< 5 kb` circular-chromosome autocorrelation (*oriC–ter*, operons, prophages).
-4. **Mandatory Bacterial CDS-Frame Stratifier (`extract-modkit`, `extract-3end`, `extract-phage-host`):** 85–90% of bacterial genomes are coding (intense 3-bp periodicity); auto-stratifies every site by `(CDS_frame ∈ {0,1,2,intergenic} × local_GC_bin × replichore)` + computes `DEV_INSIGHTS.md` §3.4 signal/drift pre-checks.
-5. **Structural Graph Post-Processor (`cluster`):** Decomposes significant order-2 matrices into **bipartite Type I cliques (`TRD1–N_g–TRD2`)** and **Watson–Crick RNA stem anti-diagonals**.
+### B. The Primary Confounder in Pillar 1 — Basecaller & Kinetics Sequence-Context Bias
+> **Sequence-Context Measurement Confound:** Both ONT Dorado (pore k-mer context) and PacBio SMRT kinetics (IPD context) exhibit strong flanking sequence bias. Naive `weft continuous` on raw native `%mod` around a methylation motif cannot distinguish biological flanking modulation from basecaller/kinetics artifacts.
 
----
+**Planned Stage-1 Controls (to be empirically tested at `CP1`):**
+1. **Native-vs-WGA Continuous Contrast (`y_diff = %mod_WT - %mod_WGA`):** Controls context-dependent false positives on unmethylated (WGA) DNA. Because WGA is ~0% methylated, `y_diff` alone does **not** control context-dependent missed calls (false negatives) at truly methylated sites.
+2. **Missed-Call Controls (Isogenic MTase Knockout + Cross-Platform Replication):**
+   - **Isogenic Type I MTase Knockout (`Psph ΔhsdMSR` vs WT in Zenodo `15165726`):** Tests whether flanking effects disappear when the cognate methyltransferase is deleted in native DNA.
+   - **Cross-Platform Sign & Effect Replication (ONT R10.4.1 Dorado $\cap$ PacBio SMRT):** Pore ionic current and polymerase IPD kinetics have distinct physical error mechanisms; flanking effects replicating in sign and magnitude across both platforms on the same strain provide independent evidence against single-platform artifacts.
+3. **Fallback / Pivot Hypothesis (`weft-microbe audit-caller`):** Running `weft continuous` on WGA (0% methylated) basecalls **after residualizing a 9-mer lookup/ridge baseline** tests whether FWER-calibrated higher-order or non-local basecaller error interactions exist beyond local pore k-mer tables. This pivot has its own pre-registered baseline and hard kill criterion (§5).
 
-## 3. Concrete Public Validation Datasets (Verified Accessions)
-
-1. **`Nanomotif` Metagenome & Mock Benchmark (Heidelbach et al. 2024/2025):** ENA **`PRJEB74343`**; assemblies/bins/calls on **Zenodo `10.5281/zenodo.10964193`** (ZymoBIOMICS mocks + fecal/sludge ONT R10.4.1 metagenomes).
-2. **`MicrobeMod` Prokaryotic Isolate Benchmark (Cultivarium 2024/2025):** NCBI **`PRJNA1037563`** + public AWS S3 POD5/FASTQ isolates.
-3. **Native vs. WGA Unmethylated Controls (Tourancheau & Fang, *Nat Methods* 2021, `nanodisco`):** REBASE-verified isolates + ZymoBIOMICS with matched PCR/WGA controls (critical Gate-1 basecaller-artifact filter!).
-4. **Paired ONT R10.4.1 + PacBio HiFi ZymoBIOMICS D6300/D6322 (8 strains) + REBASE** (spanning 25% GC *Mycoplasma*/*Clostridium* to 72% GC *Streptomyces*).
-5. **`Rend-seq` Cross-Species Atlas (Lalanne et al., *Cell* 2018):** **GEO `GSE95211`** (*E. coli* & *B. subtilis* 1-nt 5'/3' ends + quantitative `TE`).
-6. **`Term-seq` Perturbation & Gut Commensal Atlases:** Storz lab *E. coli* (**`GSE147611`**), Dar et al. (*Science* 2016) riboswitches, Babitzke lab *B. subtilis* **`WT vs. ΔnusA vs. Δrho`**, and *Bacteroides thetaiotaomicron* 3'-end / `BacTermFinder` atlases.
-7. **Non-CRISPR Phage–Host Defense Evasion:** **IMG/VR v4** × **GTDB** × **DefenseFinder** (RM Types I–IV, BREX, DISARM, CBASS, Thoeris, pAgo — strictly excluding CRISPR-Cas) × **REBASE**.
+### C. Planned Hypotheses in Pillar 2 (Bacterial RNA 3'-End Structure & Termination)
+1. **Positive Control — Anchored RNA Hairpin Geometry (`Rend-seq`, `GSE95211`):** Anchored at exact 3'-OH termination sites (`L = 40`, `-35..+5`), known Rho-independent terminator stems should produce complementary (`WC+GU`) anti-diagonal enrichment over composition-matched non-complementary pairs at the same offsets, with RNA-strandedness (`GU > AC`) asymmetry, while antisense-strand and matched random-intergenic negative controls should fail. *(Note: recovering known terminator hairpins is a positive control validating the anchored structural readout, not a novel biological discovery.)*
+2. **Causal Factor Perturbation (`Term-seq`, `GSE188366` / `GSE154522`):** Testing `weft continuous` on per-terminator $\Delta\text{TE} = \text{TE}_{\text{WT}} - \text{TE}_{\Delta\text{nusA}}$ (and $\text{TE}_{\text{WT}} - \text{TE}_{\Delta\text{rho}}$ / $\text{TE}_{\Delta\text{nusG}}$) to identify higher-order flanking sequence interactions mediating factor-dependent termination.
+3. **Quantitative `RNAfold` Residual Audit (`Rend-seq`, `GSE95211`):** Fitting a pre-registered `RNAfold` MFE + U-tract baseline predicting continuous `TE` on `DEV` (*E. coli*), running `weft continuous` on out-of-fold residuals, and testing whether discovered interactions improve strictly held-out $R^2$ on `VAL_DEV` (*B. subtilis*). *(Because `BacTermFinder` was trained on 22 bacterial species including *E. coli* and *B. subtilis*, it is excluded from `DEV`/`VAL_DEV` auditing; any future `BacTermFinder` audit is restricted to species verified outside its training set.)*
 
 ---
 
-## 4. Go-Mega-Nuts Deliverables & The "Domain-Ownership" Advantage
+## 2. Stage-1 vs. Stage-2 Engine Boundaries (Aligned with `ROADMAP.md`)
 
-1. **Pillar 1 — Pan-Microbial Epigenomic Grammar & Basecaller Audit:**
-   - Cross-platform-replicated (ONT $\cap$ PacBio, WGA-controlled) **Flanking Epistasis Atlas of Bacterial Methyltransferases**;
-   - Drop-in **`weft-microbe audit-caller`** exposing Dorado/`modkit` & PacBio k-mer interaction biases on WGA/control DNA;
-   - **Non-CRISPR Phage Epigenetic Evasion `dd` Atlas** (`IMG/VR` × `DefenseFinder`).
-2. **Pillar 2 — Zero-Marginal Bacterial RNA Grammar & `RNAfold` Residual Audit:**
-   - Cross-phylum & `ΔnusA`/`Δrho` perturbation terminator/RBS contact-map atlas (*E. coli*, *B. subtilis*, *Bacteroides*);
-   - Calibrated `RNAfold` & `BacTermFinder` residual audit on continuous `Rend-seq` `TE`.
-3. **Unique Strategic Advantage:** Unlike human oncology or splicing (`docs/comms_strategy.md`), **Oliver natively owns microbiome biology, metagenomic binning pitfalls, gut anaerobe physiology, and phage–host ecology** — enabling a sovereign, credibly led peer-reviewed *Nature Methods* / *Genome Biology* / *Genome Research* / *NAR* publication!
+### A. Stage 1 (`CP0`–`CP1`): Frozen `WEFT v1.0.0` Binary + Python Extractors (Zero Rust Forks)
+- **Frozen Binary:** Unmodified `WEFT v1.0.0` (`$WEFT_BIN`, default `../WEFT/rust/target/release/weft`), supporting `discrete`, `factorial`, and `continuous` modes with `L <= 64` and row-level within-stratum Westfall–Young max-$T$ permutation.
+- **Mandatory Stage-1 Python Pre-Processing (Required for Valid Calibration under `v1.0.0`):**
+  1. **Duplex Palindrome Collapse:** Collapse palindromic sites (e.g., `GATC`) to **one row per duplex** (canonical `+` orientation) before calling `weft` — preventing duplicated `+`/`-` strand rows from breaking permutation independence.
+  2. **Spatial Thinning:** Enforce non-overlapping windows (`>= L`) and, for spatial-autocorrelation control under row-level permutation, deterministic **5-kb block thinning** (at most 1 site per 5-kb genomic block) in the calibrated arm, with an explicit `CP0` oracle-fail proving unthinned/duplicated rows inflate FWER.
+  3. **Bacterial Mappability & Repeat Mask (`bact_k50_mask`):** Replace human `umap k50` with exact **50-mer self-uniqueness across both strands** of the reference assembly plus GFF exclusion of `rRNA`, `tRNA`, `tmRNA`, `IS`/transposase, prophage, and annotated `repeat_region` intervals.
+  4. **Bacterial CDS-Frame Stratification:** Stratify sites by `(CDS_frame ∈ {0,1,2,intergenic} × local_GC_bin × replichore)` (staying well within `weft`'s stratum limits).
+  5. **Gate 3 Structural Contrasts & Permutation Driver (O.J.R. Debt-Cap Exception, Pass 0 Steer 3):** Python post-processor + calibrated permutation driver computing the three Gate 3 contrasts (`WC+GU` on- vs off-anti-diagonal, `GU-vs-AC` strandedness, and composition-matched non-complementary contrast) within `L = 40` (`-35..+5`).
 
----
-
-## 5. Day-0 to Day-5 Validation Gates & Hard Kill Criteria
-
-- **Day 0 (Anti-HASTUR Real Bacterial Null Panel):** Non-overlapping tiled windows across ***Streptomyces* (72% GC), *E. coli* (51% GC), *B. thetaiotaomicron* (43% GC), and *C. difficile*/*Mycoplasma* (25–29% GC)** at every $N \in \{25, 50, 100, 500, 2000, 20000\}$ with CDS-vs-intergenic imbalance + 5-kb clustering. Unstratified/Wald $z$ MUST fail (FWER $> 0.50$); `WEFT-Microbe` MUST achieve **FWER $\le 0.05$ across all GC extremes and all $N \ge 25$**.
-- **Days 1–2 (Four Real-Data Smoke Gates on Unmodified `weft v1.0.0`):**
-  1. **Gate 1 (MTase Biology vs. Basecaller Artifact):** Paired ONT $\cap$ PacBio ZymoBIOMICS + Tourancheau Native-vs-WGA `dd`. **Pass:** $\ge 3$ flanking loci replicate across ONT $\cap$ PacBio ($r > 0.5$) & survive WGA `dd`. **Pivot/Kill:** If $>90\%$ vanishes in WGA `dd`, KILL biological MTase-flank claims and **pivot Pillar 1A strictly into `weft-microbe audit-caller`!**
-  2. **Gate 2 (Partial/Bipartite Value Over `Nanomotif`/`MicrobeMod`):** 10 dev MAG bins (`PRJEB74343`) downsampled to `10×–20×` / partial `30–60%` mod. If `Nanomotif` already hits $>95\%$ F1 and WEFT adds $<5\%$, KILL all de novo motif-calling claims and position strictly downstream.
-  3. **Gate 3 (`Rend-seq`/`Term-seq` Hairpins + `ΔnusA` `dd` + `RNAfold` Audit):** Recover $\ge 10$ calibrated WC stem pairs where `STREME` finds 0; clean `WT vs ΔnusA` `dd` (0 hits on WT-vs-WT null); `RNAfold` residual hits add $\ge 3\%$ held-out $R^2$ (else drop `RNAfold` audit sub-claim).
-  4. **Gate 4 (Non-CRISPR Phage Evasion `dd`):** Cognate depletion on `Defense+` hosts vs. 0 hits on `Defense-` hosts (signal/drift $> 1.0$; else KILL Pillar 1C).
-- **Days 3–5:** Build `L <= 128`, `--rc-sym`, `--block-col` *only* for passing pillars; freeze and run **once** on held-out strains/bins/genomic blocks.
+### B. Stage 2 (`CP2+`, Strictly Gated on `CP1` Go/Pivot Sign-Off)
+Only if one or more Stage-1 gates clear `CP1` audit will Stage-2 Rust extensions be built (in shared `weft-core`, never forked during Stage 1):
+1. `L <= 128` packing (`[u64; 4]`) + banded order-3 (if longer riboswitch/upstream A-tract windows are justified by `CP1`).
+2. Native duplex palindrome collapse (`--rc-sym`) and paired hemimethylation contrast (`y_+ - y_-`).
+3. Native spatial-block / circular-genome permutation (`--block-col`) so dense within-block sites can be retained without thinning.
+4. Structural graph post-processor for anti-diagonal stem and bipartite clique decomposition.
 
 ---
 
-## 6. Honest Scorecard & Repo Verdict
+## 3. Live-Verified Public Datasets (`pilot/cp0_verify_datasets.py` → `results/cp0_dataset_verification.json`)
 
-| Dimension | Score | Rationale |
-|---|---:|---|
-| **Feasibility** | **8.5 / 10** | Millisecond Rust runtime on bacterial genomes; all datasets (`PRJEB74343`, `PRJNA1037563`, `GSE95211`, Tourancheau WGA, IMG/VR) are public today. |
-| **Novelty** | **7.5 / 10** | De novo motif finding is crowded (`Nanomotif`/`MicrobeMod`), so novelty comes strictly from continuous flanking epistasis, exact `dd`, Dorado/`RNAfold` residual auditing, and non-CRISPR phage evasion. |
-| **Impact & Publishability** | **8.0 / 10** | Boosted sharply by Oliver's **sovereign microbiome domain ownership** (direct path to peer-reviewed *Nature Methods*/*Genome Biology*/*NAR*). |
-| **Rigor Risk** *(higher = safer)* | **6.5 / 10** | Four traps (Dorado/IPD bias, 85–90% CDS 3-bp codon frame, circular spatial autocorrelation, small-$N$) — all directly neutralized on Days 0–2. |
-| **OVERALL SCORE** | **8.0 / 10** | **STRONG GO — Dedicated Spin-Off Repo (`weft-microbe`) if $\ge 2/4$ Day 1–2 Gates Pass.** |
+Every accession, file format, size, and download throughput below was live-verified on `2026-12-02` by `pilot/cp0_verify_datasets.py` (replacing unverified/erroneous accessions from the initial draft, such as `GSE147611`, which verified as *E. coli* RNET-seq $\sigma^{70}$ pausing, and >100 GB raw ENA/S3 read archives):
+
+1. **Pillar 1 Primary — Bacterial 6mA Multi-Platform Benchmark (`Zenodo 15165726`, DOI `10.5281/zenodo.15165726`, BioProject `PRJNA1119015`, *Nat Commun* 2025):**
+   - **Verified Contents:** 64 files (21.9 GB total across all callers; selective Stage-1 Dorado `.bed` + PacBio SMRT `.gff` subset is **~3.4 GB** total at **1.19 MB/s** measured throughput).
+   - **Strains & Controls:**
+     - `Psph` (*P. syringae* pv. *phaseolicola* 1448A): Dorado WT (251 MB), Dorado WGA (253 MB), Dorado `ΔhsdMSR` Type I KO (247 MB), PacBio SMRT WT (228 MB), PacBio SMRT WGA (282 MB), PacBio SMRT `ΔhsdMSR` (225 MB).
+     - `ecoli` (*E. coli* 980-2) & `k12` (*E. coli* K-12): Dorado WT (297 MB / 152 MB), Dorado WGA (285 MB / 159 MB), PacBio SMRT WT (269 MB).
+     - `DC3000` (*P. syringae* pv. *tomato* DC3000): Dorado WT (221 MB), Dorado WGA (221 MB), PacBio SMRT WT (167 MB).
+     - `BC` (*Bacillus cereus*): Dorado WT (292 MB), Dorado WGA (288 MB), PacBio SMRT WT (185 MB). *(Assigned to `VAULT_FINAL`.)*
+     - `kp` (*Klebsiella pneumoniae*): Dorado WT (246 MB), Dorado WGA (236 MB), PacBio SMRT WT (300 MB). *(Assigned to `VAULT_FINAL`.)*
+2. **Pillar 1 Secondary Reference (Optional Post-CP1) — `Nanomotif` Assemblies/Outputs (`Zenodo 10964193`, DOI `10.5281/zenodo.10964193`):**
+   - **Verified Contents:** 8 zip archives (541.8 MB total, 1.23 MB/s measured), including `e_coli_K12.zip` (1.8 MB), `zymoHMW.zip` (13.4 MB), and metagenome bins. Not required for Stage-1 Gate 1.
+3. **Pillar 2A — Cross-Species `Rend-seq` Atlas (`GEO GSE95211`, Lalanne et al., *Cell* 2018):**
+   - **Verified Contents:** `GSE95211_RAW.tar` (247 MB, 0.79 MB/s measured), 21 samples spanning **4 bacterial species in the same `Rend-seq` assay**:
+     - *E. coli* K-12 MG1655 (`GSM2500131` WT, `GSM2971252` 5'-exo, RNase mutants) — `DEV`.
+     - *B. subtilis* 168 (`GSM2500127`–`GSM2500130` WT, `GSM2500132` `rho`, RNase mutants) — `VAL_DEV`.
+     - *Caulobacter vibrioides* (`GSM2971251` WT) & *Vibrio natriegens* (`GSM2971249` WT) — **`VAULT_FINAL`** (same assay, strictly sealed until `CP3` clears).
+4. **Pillar 2B — *B. subtilis* Factor-Perturbation `Term-seq` (`GEO GSE188366` + `GEO GSE154522`, Mandell/Babitzke lab):**
+   - **Verified Contents:**
+     - `GSE188366`: `GSE188366_RAW.tar` (**1.7 MB**, 0.34 MB/s measured), 32 *B. subtilis* Term-seq samples: triplicate WT, `ΔnusA` (`dA`), `ΔnusG` (`dG`), `Δrho` (`dR`), and combinatorial mutants.
+     - `GSE154522`: `GSE154522_RAW.tar` (**111 MB**, 0.74 MB/s measured), 8 *B. subtilis* Term-seq samples: duplicate WT, `dA`, `dG`, `dAdG` (internal replication cohort on `DEV`/`VAL_DEV` blocks only).
+   - **Auxiliary Verification Checked:** `GSE109766` (*E. coli* WT Term-seq, 1.0 MB, 0.82 MB/s) and `GSE67058` (*B. subtilis* `Plus_NusA`/`No_NusA`, 63 KB terminator table) also verified live.
+5. **`CP0` Null-Panel Reference Genomes (NCBI RefSeq FTP, Live-Verified, Disjoint from `VAULT_FINAL`):**
+   - *Streptomyces coelicolor* A3(2) (`GCF_000203835.1`, ~72% GC, 2.42 MB FASTA)
+   - *Escherichia coli* K-12 MG1655 (`GCF_000005845.2`, ~51% GC, 1.32 MB FASTA)
+   - *Bacillus subtilis* 168 (`GCF_000009045.1`, ~43.5% GC, 1.19 MB FASTA)
+   - *Clostridioides difficile* 630 (`GCF_000009205.2`, ~29% GC, 1.16 MB FASTA)
+   - *Mycoplasma capricolum* ATCC 27343 (`GCF_000012765.1`, ~24% GC, 0.26 MB FASTA)
+
+---
+
+## 4. Target Deliverables (Strictly Conditional on Surviving `CP1`–`CP4`)
+
+1. **If Pillar 1 (Arm 1A or 1B) and/or Pillar 2 Clear `CP1`–`CP4`:**
+   - **Technical Report (`paper/weft_microbe_technical_report.pdf`):** Calibrated null/power certificates, `DEV`/`VAL_DEV` analyses, and single-shot `VAULT_FINAL` confirmation across passing pillars.
+   - **Development & Process Report (`paper/weft_microbe_process_report.pdf`):** Transparent record of all Neon ↔ Fable audit passes (`Pass 0`–`CP4`).
+   - **Interactive Showcase Site (`explainer/index.html`):** Real data-backed figures and final equation-to-code audit.
+2. **If Falsified at `CP1`:** Clean 1-page `KILL_REPORT.md` documenting exact gate outcomes and stopping without Stage-2 Rust engineering.
+
+---
+
+## 5. Pre-Registered Stage-1 Gates (`CP0` & `CP1`, Synchronized with `ROADMAP.md`)
+
+- **Checkpoint `CP0` (Real Bacterial Null Panel + Oracle-Fail Lock + Post-Filter Power Pre-Check):**
+  - Run frozen `weft v1.0.0` across the 5 RefSeq null genomes (24%–72% GC; zero overlap with `VAULT_FINAL`) in **every mode used by Stage-1 gates (`continuous`, `discrete`, plus `factorial` if used, and the Gate 3 permutation driver)** on deployment-shaped motif-anchored and 3'-end-like units across `N ∈ {25, 50, 100, 500, 2000}` (and up to maximum achievable `N_blocks` under 5-kb block thinning).
+  - **Passing arm:** Duplex-collapsed, `bact_k50_mask`-filtered, spatially thinned, `(CDS_frame × local_GC_bin × replichore)`-stratified rows MUST hold empirical **FWER $\le 0.05$** across all GC extremes and tested `N`.
+  - **Oracle-fail arms (same `weft` binary, one safeguard disabled):** Dropping the stratum column (under CDS/GC imbalance), passing `--no-center-strata` (in `continuous` mode under stratum shift), or leaving duplicated `+`/`-` palindromic rows / overlapping windows unthinned MUST inflate FWER well above `0.05` (`> 0.50` under strong confound).
+  - **Power & Variance Pre-Check:** Compute exact post-filter $N_{\text{dev}}$, empirical per-site variance $\sigma^2(y)$ (for Gate 1 `%mod` and Gate 3 `TE`), and analytical/simulated `MDE_80%` before entering `CP1`.
+
+- **Checkpoint `CP1` (Two Stage-1 Smoke Gates on `DEV` Split Only, Frozen `weft v1.0.0`):**
+  1. **Gate 1 (Bacterial 6mA Flanking Epistasis vs. `audit-caller` — Zenodo `15165726` `DEV`):**
+     - **Arm 1A (Biological Flanking Epistasis, `weft continuous`):** On duplex-collapsed, `bact_k50_mask`-filtered, spatially thinned motif anchors in `Psph` (Type I motif) and `ecoli` (`GATC`), run `weft continuous` on `y_diff = %mod_WT - %mod_WGA` (Dorado R10.4.1), `y_ko = %mod_WT - %mod_ΔhsdMSR` (`Psph` knockout), and paired PacBio SMRT IPD/fraction.
+       - **Pass (Arm 1A):** $\ge 3$ distinct flanking order-1/2/3 interaction offsets with `p_adj <= 0.05` on Dorado `y_diff` that replicate in sign on PacBio SMRT (with cross-platform Pearson $r > 0.5$ across the tested flanking interaction effect vector $\hat{\beta}$ and at least nominal `p <= 0.01` on PacBio) AND attenuate by $> 80\%$ in $|\hat{\beta}|$ (or `p_adj > 0.05`) in `Psph ΔhsdMSR - WGA`.
+       - **Pivot Trigger:** If Arm 1A fails (`< 3` cross-platform replicated flanking hits, or $> 90\%$ of raw Dorado WT flanking variance $\sum \hat{\beta}^2$ fails to survive `y_diff` / PacBio replication), KILL biological MTase-flank claims and evaluate **Arm 1B (`audit-caller`)**.
+     - **Arm 1B (`audit-caller`, `weft continuous` on 9-mer-Residualized WGA Calls):** Fit an out-of-fold **9-mer lookup / ridge baseline** (`[-4..+4]` pore window + 3-mer/GC baseline) predicting `%mod_WGA`, then run `weft continuous` on the WGA residuals `r_i = %mod_WGA - \hat{y}_{\text{9mer}}`.
+       - **Pass (Arm 1B):** $\ge 2$ FWER-calibrated (`p_adj <= 0.05`) non-local/higher-order residual interactions on `DEV` (`Psph` + `ecoli` WGA) that replicate in sign on `VAL_DEV` (`DC3000` WGA) AND improve held-out WGA prediction $R^2$ by **$\Delta R^2 \ge 0.01$** over the 9-mer baseline.
+       - **Hard Kill (Gate 1):** If **both** Arm 1A and Arm 1B fail, **KILL Gate 1**.
+  2. **Gate 3 (Bacterial RNA 3'-End Structure, `ΔnusA`/`Δrho` Perturbation & `RNAfold` Residual Audit — `GSE95211` + `GSE188366` `DEV`):**
+     - **Unified Window:** `L = 40` (`-35..+5` relative to 3'-OH anchor) after `bact_k50_mask` and spatial thinning.
+     - **Sub-gate 3A (Positive Control — Calibrated Hairpin Geometry on `GSE95211` *E. coli* `DEV`):** Using the dedicated permutation-calibrated Gate 3 driver (O.J.R. debt-cap exception), require: (i) statistically significant (`p_adj <= 0.05`) **on-anti-diagonal vs. distance-matched off-anti-diagonal enrichment of complementary (`WC+GU`) over composition-matched non-complementary pairs at the same offsets**; (ii) significant RNA-strandedness asymmetry (`GU > AC`, `p_adj <= 0.05`); (iii) **antisense-strand** and **mappability/repeat-matched random intergenic** negative controls fail enrichment (`p_adj > 0.05` or effect $< 20\%$ of sense); and (iv) report alongside a 1-line distinct-3-mer/dinucleotide + GC baseline.
+     - **Sub-gate 3B (Causal Factor Perturbation on `GSE188366` *B. subtilis* `DEV` Blocks):** `weft continuous` on $\Delta\text{TE} = \text{TE}_{\text{WT}} - \text{TE}_{\Delta\text{nusA}}$ (and $\Delta\text{rho}$ / $\Delta\text{nusG}$) recovers $\ge 1$ FWER-calibrated (`p_adj <= 0.05`) flanking interaction (calibrated FWER verified on WT-replicate null in `CP0`, without requiring an ad-hoc `0 hits` pass rule).
+     - **Sub-gate 3C (`RNAfold` Residual Audit on Continuous `Rend-seq` TE):** Fit `RNAfold` MFE + U-tract (+ 3-mer/GC) baseline on `DEV` (*E. coli* `GSE95211`), run `weft continuous` on out-of-fold residuals, and evaluate held-out gain on `VAL_DEV` (*B. subtilis* `GSE95211`). **Pass (Sub-gate 3C):** $\ge 1$ FWER-calibrated (`p_adj <= 0.05`) residual interaction adding **$\Delta R^2 \ge 0.03$** strictly held-out on `VAL_DEV` (else drop the `RNAfold` residual-audit sub-claim).
+     - **Hard Kill (Gate 3):** If Sub-gate 3A (positive control) fails calibration/negative controls, OR both Sub-gate 3B and Sub-gate 3C fail to find calibrated signal beyond baselines, **KILL Gate 3**.
+
+---
+
+## 6. Risk Register (Replacing Ungrounded Pre-Data Scores)
+
+| Risk Area | Concrete Mitigation Planned in `CP0`–`CP1` |
+|---|---|
+| **Basecaller / IPD sequence-context bias** | Native-vs-WGA subtraction + isogenic `Psph ΔhsdMSR` KO + ONT $\cap$ PacBio orthogonal replication + 9-mer baseline for `audit-caller` |
+| **Dependent rows (palindromes + clustering)** | Stage-1 duplex collapse + 5-kb block thinning + `CP0` oracle-fail verification |
+| **Bacterial CDS 3-bp periodicity & repeats** | `(CDS_frame × local_GC_bin × replichore)` stratification + `bact_k50_mask` (50-mer self-uniqueness + GFF repeat masking) |
+| **Low per-site variance / power collapse** | Mandatory `CP0` post-filter $N_{\text{dev}}$, empirical $\sigma^2(y)$, and `MDE_80%` before running `CP1` discovery |
+| **Vault leakage / training-set contamination** | Strict species/block vault exclusion as line 1 of every parser; `BacTermFinder` excluded from training species (*E. coli*, *B. subtilis*) |

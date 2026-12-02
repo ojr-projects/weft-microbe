@@ -1,0 +1,1514 @@
+{
+  "generated_utc": "2026-12-02T10:33:55Z",
+  "zenodo": [
+    {
+      "record_id": "15165726",
+      "api_url": "https://zenodo.org/api/records/15165726",
+      "note": "Pillar 1 candidate: 6mA bacterial benchmark (native + WGA + KO + PacBio)",
+      "ok": true,
+      "http_status": 200,
+      "doi": "10.5281/zenodo.15165726",
+      "title": "Comprehensive comparison of the third-generation sequencing tools for bacterial 6mA profiling",
+      "publication_date": "2025-04-07",
+      "description_excerpt": "",
+      "n_files": 64,
+      "total_size_mb": 21923.01,
+      "files": [
+        {
+          "key": "Psph_dorado_downsample_18_6mA.bed",
+          "size_bytes": 205671767,
+          "size_mb": 196.144,
+          "checksum": "md5:22e7f6843e9d13a9cf8652430418b3d4",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_dorado_downsample_18_6mA.bed/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_tombo_levelcom.bed",
+          "size_bytes": 723419267,
+          "size_mb": 689.906,
+          "checksum": "md5:a6950d051ced46f0359ad8706f4aa05d",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_tombo_levelcom.bed/content"
+        },
+        {
+          "key": "kp_SMRT.gff",
+          "size_bytes": 314182712,
+          "size_mb": 299.628,
+          "checksum": "md5:ae6d17fbb4565543872eb2012ea34631",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_SMRT.gff/content"
+        },
+        {
+          "key": "DC3000WGA_tombolevel.bed",
+          "size_bytes": 42023574,
+          "size_mb": 40.077,
+          "checksum": "md5:a5b1d6853a41502f18682d8379e0e5d8",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WGA_tombolevel.bed/content"
+        },
+        {
+          "key": "ecoli_WGA_6mA.bed",
+          "size_bytes": 299028592,
+          "size_mb": 285.176,
+          "checksum": "md5:fa31b787bc7c21d2a57dfa3f10f2c448",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_WGA_6mA.bed/content"
+        },
+        {
+          "key": "ecoli_SMRT.gff",
+          "size_bytes": 281698466,
+          "size_mb": 268.649,
+          "checksum": "md5:d47c02005fd7c5ce61eeafbd2b20fd16",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_SMRT.gff/content"
+        },
+        {
+          "key": "DC3000WT_SMRT.gff",
+          "size_bytes": 175441463,
+          "size_mb": 167.314,
+          "checksum": "md5:bbe518ad43f7809b233f420e8f6e886b",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WT_SMRT.gff/content"
+        },
+        {
+          "key": "BCWT_dorado_6mA.bed",
+          "size_bytes": 306593672,
+          "size_mb": 292.391,
+          "checksum": "md5:e2f880e72b3131f6d152626f728dd063",
+          "url": "https://zenodo.org/api/records/15165726/files/BCWT_dorado_6mA.bed/content"
+        },
+        {
+          "key": "DC3000WT_tombolevel.bed",
+          "size_bytes": 224165203,
+          "size_mb": 213.781,
+          "checksum": "md5:50d253262746a6f37a528162f90d78ba",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WT_tombolevel.bed/content"
+        },
+        {
+          "key": "kp_WT_tombolevel.bed",
+          "size_bytes": 32958858,
+          "size_mb": 31.432,
+          "checksum": "md5:b0e12446c3e0b11e4f958eda78c614ca",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_WT_tombolevel.bed/content"
+        },
+        {
+          "key": "k12WGA_tombolevel.bed",
+          "size_bytes": 358206485,
+          "size_mb": 341.612,
+          "checksum": "md5:7693828eb82aa183c12b5efb098bd9bc",
+          "url": "https://zenodo.org/api/records/15165726/files/k12WGA_tombolevel.bed/content"
+        },
+        {
+          "key": "BCWGA_dorado_6mA.bed",
+          "size_bytes": 301569524,
+          "size_mb": 287.599,
+          "checksum": "md5:450943ef1974aa67f70c31a206be720f",
+          "url": "https://zenodo.org/api/records/15165726/files/BCWGA_dorado_6mA.bed/content"
+        },
+        {
+          "key": "DC3000WT_SMRT_m6A.gff",
+          "size_bytes": 1703032,
+          "size_mb": 1.624,
+          "checksum": "md5:541e1da0a433d42771c2ea02963eaed5",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WT_SMRT_m6A.gff/content"
+        },
+        {
+          "key": "k12WGA_dorado.bed",
+          "size_bytes": 166975580,
+          "size_mb": 159.24,
+          "checksum": "md5:6b3de1a47eb133d6b8836238aed3f29d",
+          "url": "https://zenodo.org/api/records/15165726/files/k12WGA_dorado.bed/content"
+        },
+        {
+          "key": "Psph_dorado_downsample_9_6mA.bed",
+          "size_bytes": 205136058,
+          "size_mb": 195.633,
+          "checksum": "md5:9d31ef51a2ff4b8f24ba3171b73e6171",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_dorado_downsample_9_6mA.bed/content"
+        },
+        {
+          "key": "Psph_WGA_de_novo.bed",
+          "size_bytes": 734165192,
+          "size_mb": 700.154,
+          "checksum": "md5:07fe15978c9f224662935b967c59f809",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_de_novo.bed/content"
+        },
+        {
+          "key": "Psph_WT_dorado.bed",
+          "size_bytes": 263207170,
+          "size_mb": 251.014,
+          "checksum": "md5:b18518add03b35deec4e9c217ab07e6e",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_dorado.bed/content"
+        },
+        {
+          "key": "Psph_WT_tombo_modelcom.bed",
+          "size_bytes": 733883828,
+          "size_mb": 699.886,
+          "checksum": "md5:2bad3c536eff6665ae633f621ddc5f2f",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_tombo_modelcom.bed/content"
+        },
+        {
+          "key": "Psph_WGA_levelcom.bed",
+          "size_bytes": 386727828,
+          "size_mb": 368.812,
+          "checksum": "md5:808f0d43dbdac826b4c1487fec94a5a7",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_levelcom.bed/content"
+        },
+        {
+          "key": "DC3000WGA_Dorado.bed",
+          "size_bytes": 231338735,
+          "size_mb": 220.622,
+          "checksum": "md5:dc3fe048bba8a98f27deade67a21e178",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WGA_Dorado.bed/content"
+        },
+        {
+          "key": "Psph_WT_m6A.gff",
+          "size_bytes": 1621250,
+          "size_mb": 1.546,
+          "checksum": "md5:baabb8e8722ea6897c35a1ba877779c0",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_m6A.gff/content"
+        },
+        {
+          "key": "Psph_WT_hammerhead.txt",
+          "size_bytes": 485260222,
+          "size_mb": 462.78,
+          "checksum": "md5:32e428b83de38c27edab89804cc1d3c6",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_hammerhead.txt/content"
+        },
+        {
+          "key": "BC_SMRT_m6A.gff",
+          "size_bytes": 988817,
+          "size_mb": 0.943,
+          "checksum": "md5:669171a3a08285b3664ecb05268359b7",
+          "url": "https://zenodo.org/api/records/15165726/files/BC_SMRT_m6A.gff/content"
+        },
+        {
+          "key": "kp_WGA_tombolevel.bed",
+          "size_bytes": 10208675,
+          "size_mb": 9.736,
+          "checksum": "md5:a345d037133af8dcc4f6980d9c060af8",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_WGA_tombolevel.bed/content"
+        },
+        {
+          "key": "k12WT_tombolevel.bed",
+          "size_bytes": 374641692,
+          "size_mb": 357.286,
+          "checksum": "md5:d38d3a701e83cdcb7c6769fa5b11e500",
+          "url": "https://zenodo.org/api/records/15165726/files/k12WT_tombolevel.bed/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_SMRT_m6A.gff",
+          "size_bytes": 982390,
+          "size_mb": 0.937,
+          "checksum": "md5:87056443393c4a191e2d675c5f6e5400",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_SMRT_m6A.gff/content"
+        },
+        {
+          "key": "BCWT_Tombolevel.bed",
+          "size_bytes": 481582112,
+          "size_mb": 459.272,
+          "checksum": "md5:2de06be74531953f6472dfe89719bbdd",
+          "url": "https://zenodo.org/api/records/15165726/files/BCWT_Tombolevel.bed/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_tombo_denovo.bed",
+          "size_bytes": 733135048,
+          "size_mb": 699.172,
+          "checksum": "md5:6616c71d575aad5d82461d2983edf2c6",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_tombo_denovo.bed/content"
+        },
+        {
+          "key": "Psph_WGA_mCaller.bed",
+          "size_bytes": 160521765,
+          "size_mb": 153.085,
+          "checksum": "md5:68d56d854c2567da2c57629ca1681fd6",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_mCaller.bed/content"
+        },
+        {
+          "key": "Psph_dorado_downsample_37_6mA.bed",
+          "size_bytes": 207884863,
+          "size_mb": 198.254,
+          "checksum": "md5:431e4e38d5cbcd29f29dfffcb738e097",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_dorado_downsample_37_6mA.bed/content"
+        },
+        {
+          "key": "kp_wga_6mA.bed",
+          "size_bytes": 247802819,
+          "size_mb": 236.323,
+          "checksum": "md5:83caca29759e2f99d2766ff3658c7e9c",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_wga_6mA.bed/content"
+        },
+        {
+          "key": "Psph_WGA_hammerhead.txt",
+          "size_bytes": 492880061,
+          "size_mb": 470.047,
+          "checksum": "md5:ab7cc53ff3ffc0656f50a20a6bb670e2",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_hammerhead.txt/content"
+        },
+        {
+          "key": "ecoli_WT_6mA.bed",
+          "size_bytes": 311324344,
+          "size_mb": 296.902,
+          "checksum": "md5:bf3d46a757e16320fd3f50c995d2b61d",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_WT_6mA.bed/content"
+        },
+        {
+          "key": "ecoli_SMRT_m6A.gff",
+          "size_bytes": 11047677,
+          "size_mb": 10.536,
+          "checksum": "md5:5c54bb38fc8afab341e82f28ea833bce",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_SMRT_m6A.gff/content"
+        },
+        {
+          "key": "kp_SMRT_m6A.gff",
+          "size_bytes": 14602683,
+          "size_mb": 13.926,
+          "checksum": "md5:bef111298c6bac422fd183cf99e3cf23",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_SMRT_m6A.gff/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_mcaller.bed",
+          "size_bytes": 162113463,
+          "size_mb": 154.603,
+          "checksum": "md5:2dcd800a1424bca39e06ff6dfcf8b424",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_mcaller.bed/content"
+        },
+        {
+          "key": "DC3000_m6A.gff",
+          "size_bytes": 38189367,
+          "size_mb": 36.42,
+          "checksum": "md5:1666ed28d175ef8085f7850710dcf4cb",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000_m6A.gff/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_SMRT.gff",
+          "size_bytes": 236145685,
+          "size_mb": 225.206,
+          "checksum": "md5:3e2d51e8cd0d056aca9a54f2ad1a64c7",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_SMRT.gff/content"
+        },
+        {
+          "key": "DC3000WT_Dorado.bed",
+          "size_bytes": 231914975,
+          "size_mb": 221.171,
+          "checksum": "md5:5d4d2e74b23a7cf0c76e9ef485276c3b",
+          "url": "https://zenodo.org/api/records/15165726/files/DC3000WT_Dorado.bed/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_tombo_modelcom.bed",
+          "size_bytes": 733160872,
+          "size_mb": 699.197,
+          "checksum": "md5:c05409e86ade0632e3f995bc8b43a9f5",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_tombo_modelcom.bed/content"
+        },
+        {
+          "key": "kp_wgs_6mA.bed",
+          "size_bytes": 257995052,
+          "size_mb": 246.043,
+          "checksum": "md5:eea49ad9528c7f3c74d9a71926d69d66",
+          "url": "https://zenodo.org/api/records/15165726/files/kp_wgs_6mA.bed/content"
+        },
+        {
+          "key": "ecoli_WGA_tombolevel.bed",
+          "size_bytes": 10856434,
+          "size_mb": 10.354,
+          "checksum": "md5:678559eae1ce697c5da919b99886a99c",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_WGA_tombolevel.bed/content"
+        },
+        {
+          "key": "BCWGA_Tombolevel.bed",
+          "size_bytes": 451265482,
+          "size_mb": 430.36,
+          "checksum": "md5:b397c3557848790132b2d893b31b842d",
+          "url": "https://zenodo.org/api/records/15165726/files/BCWGA_Tombolevel.bed/content"
+        },
+        {
+          "key": "ecoli_WT_tombolevel.bed",
+          "size_bytes": 20755222,
+          "size_mb": 19.794,
+          "checksum": "md5:65ee7e605848d97cd2737a8bbd6779ac",
+          "url": "https://zenodo.org/api/records/15165726/files/ecoli_WT_tombolevel.bed/content"
+        },
+        {
+          "key": "k12_dorado.bed",
+          "size_bytes": 158893977,
+          "size_mb": 151.533,
+          "checksum": "md5:b6d9f6c5df95d8dcda918dfce1fc2b3a",
+          "url": "https://zenodo.org/api/records/15165726/files/k12_dorado.bed/content"
+        },
+        {
+          "key": "Psph_dorado_downsample_2_6mA.bed",
+          "size_bytes": 194770866,
+          "size_mb": 185.748,
+          "checksum": "md5:6e177a9d7fe5422ca594730137cf0d84",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_dorado_downsample_2_6mA.bed/content"
+        },
+        {
+          "key": "Psph_dorado_downsample_4_6mA.bed",
+          "size_bytes": 201110972,
+          "size_mb": 191.794,
+          "checksum": "md5:b21203f94b449724126c60125b8069a2",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_dorado_downsample_4_6mA.bed/content"
+        },
+        {
+          "key": "Psph_lost_tombo_levelcom.bed",
+          "size_bytes": 730385917,
+          "size_mb": 696.55,
+          "checksum": "md5:a31225b14f66a59d6e7231eeebec01d8",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_lost_tombo_levelcom.bed/content"
+        },
+        {
+          "key": "Psph_lost_nanodisco.csv",
+          "size_bytes": 1308415152,
+          "size_mb": 1247.802,
+          "checksum": "md5:c4c5d9fe5623869e7c0b7f697ca39c9e",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_lost_nanodisco.csv/content"
+        },
+        {
+          "key": "Psph_WGA_nanodisco.csv",
+          "size_bytes": 1292791904,
+          "size_mb": 1232.902,
+          "checksum": "md5:1ac7e9ca564e0a4a3d098d3e77a94f81",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_nanodisco.csv/content"
+        },
+        {
+          "key": "Psph_WGA_SMRT_6mA.gff",
+          "size_bytes": 662550,
+          "size_mb": 0.632,
+          "checksum": "md5:e87a0cc8de6548aff2afeb4c8d1f7c32",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_SMRT_6mA.gff/content"
+        },
+        {
+          "key": "Psph_WT_SMRT.gff",
+          "size_bytes": 239204677,
+          "size_mb": 228.123,
+          "checksum": "md5:59bcbc351e97623e215122d43ca6b04b",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_SMRT.gff/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_hammerhead.txt",
+          "size_bytes": 476129301,
+          "size_mb": 454.072,
+          "checksum": "md5:68944a08690904a190c87fc8a360de7e",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_hammerhead.txt/content"
+        },
+        {
+          "key": "Psph_WT_tombo_denovo.bed",
+          "size_bytes": 733804403,
+          "size_mb": 699.81,
+          "checksum": "md5:a579e768583a921ab773bd034e5a7ee6",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_tombo_denovo.bed/content"
+        },
+        {
+          "key": "BC_SMRT.gff",
+          "size_bytes": 193473606,
+          "size_mb": 184.511,
+          "checksum": "md5:a8d74f1883948be9cbcbb50d64dab36f",
+          "url": "https://zenodo.org/api/records/15165726/files/BC_SMRT.gff/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_nanodisco.csv",
+          "size_bytes": 1309405791,
+          "size_mb": 1248.747,
+          "checksum": "md5:0f18663c2f8ed55eef1fadd0177c4aa0",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_nanodisco.csv/content"
+        },
+        {
+          "key": "Psph_WGA_modelcom.bed",
+          "size_bytes": 732975808,
+          "size_mb": 699.02,
+          "checksum": "md5:611633368102adeae3b69e51148a1788",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_modelcom.bed/content"
+        },
+        {
+          "key": "Psph_lost_tombo_modelcom.bed",
+          "size_bytes": 732849983,
+          "size_mb": 698.9,
+          "checksum": "md5:0923f24a35d730c6d5a3f9f10e9699ce",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_lost_tombo_modelcom.bed/content"
+        },
+        {
+          "key": "Psph_WT_mcaller.bed",
+          "size_bytes": 161780277,
+          "size_mb": 154.286,
+          "checksum": "md5:6239e3b754aef4014922dd7e12b25431",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_mcaller.bed/content"
+        },
+        {
+          "key": "Psph_WT_tombo_levelcom.bed",
+          "size_bytes": 723437946,
+          "size_mb": 689.924,
+          "checksum": "md5:1880cb336ca29fe9730525cc6c28a2bb",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_tombo_levelcom.bed/content"
+        },
+        {
+          "key": "Psph_\u2206hsdMSR_dorado.bed",
+          "size_bytes": 259321228,
+          "size_mb": 247.308,
+          "checksum": "md5:106a48c0b92838f08188a983658931c2",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_%E2%88%86hsdMSR_dorado.bed/content"
+        },
+        {
+          "key": "Psph_WT_nanodisco.csv",
+          "size_bytes": 1312872963,
+          "size_mb": 1252.053,
+          "checksum": "md5:e9d87bed7de663c3190030ce8b86b536",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WT_nanodisco.csv/content"
+        },
+        {
+          "key": "Psph_WGA_Dorado.bed",
+          "size_bytes": 265096118,
+          "size_mb": 252.815,
+          "checksum": "md5:83ebb001ab893cff002119ebc565f9c0",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_Dorado.bed/content"
+        },
+        {
+          "key": "Psph_WGA_SMRT.gff",
+          "size_bytes": 295576077,
+          "size_mb": 281.883,
+          "checksum": "md5:aac0a2e1ada1cc1a3edf24b8013703d2",
+          "url": "https://zenodo.org/api/records/15165726/files/Psph_WGA_SMRT.gff/content"
+        }
+      ],
+      "throughput_probe_file": "Psph_dorado_downsample_18_6mA.bed",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 205671767,
+        "elapsed_sec": 0.419,
+        "throughput_mb_s": 1.194
+      }
+    },
+    {
+      "record_id": "10964193",
+      "api_url": "https://zenodo.org/api/records/10964193",
+      "note": "Pillar 1 candidate: Nanomotif benchmark assemblies/bins/calls",
+      "ok": true,
+      "http_status": 200,
+      "doi": "10.5281/zenodo.10964193",
+      "title": "Nanomotif: Identification and Exploitation of DNA Methylation Motifs in Metagenomes using Oxford Nanopore Sequencing",
+      "publication_date": "2024-04-12",
+      "description_excerpt": "",
+      "n_files": 8,
+      "total_size_mb": 541.76,
+      "files": [
+        {
+          "key": "e_coli_K12.zip",
+          "size_bytes": 1932519,
+          "size_mb": 1.843,
+          "checksum": "md5:9e4a173e3784aa2344a41cdad5c998ca",
+          "url": "https://zenodo.org/api/records/10964193/files/e_coli_K12.zip/content"
+        },
+        {
+          "key": "soil_mfd02199.zip",
+          "size_bytes": 46345476,
+          "size_mb": 44.198,
+          "checksum": "md5:27d8599ff781aa1ceea8e9187dad4ba8",
+          "url": "https://zenodo.org/api/records/10964193/files/soil_mfd02199.zip/content"
+        },
+        {
+          "key": "zymoHMW.zip",
+          "size_bytes": 14006339,
+          "size_mb": 13.357,
+          "checksum": "md5:b9102483e8a0a76ca7016a983cabfe10",
+          "url": "https://zenodo.org/api/records/10964193/files/zymoHMW.zip/content"
+        },
+        {
+          "key": "fecal_simple.zip",
+          "size_bytes": 19166631,
+          "size_mb": 18.279,
+          "checksum": "md5:5c07a9ae1d238491cff01c06c8c2f1fe",
+          "url": "https://zenodo.org/api/records/10964193/files/fecal_simple.zip/content"
+        },
+        {
+          "key": "p_thermoglucosidasius_DSM_2542.zip",
+          "size_bytes": 1487148,
+          "size_mb": 1.418,
+          "checksum": "md5:4f1808adb59a456c5396ada27701175c",
+          "url": "https://zenodo.org/api/records/10964193/files/p_thermoglucosidasius_DSM_2542.zip/content"
+        },
+        {
+          "key": "m_ruber_DSM_1279.zip",
+          "size_bytes": 1363024,
+          "size_mb": 1.3,
+          "checksum": "md5:1da53a63c27be64a0af495705dd784f8",
+          "url": "https://zenodo.org/api/records/10964193/files/m_ruber_DSM_1279.zip/content"
+        },
+        {
+          "key": "anaerobic_digestor.zip",
+          "size_bytes": 366488163,
+          "size_mb": 349.51,
+          "checksum": "md5:43544208766524068c3a57f769d951d5",
+          "url": "https://zenodo.org/api/records/10964193/files/anaerobic_digestor.zip/content"
+        },
+        {
+          "key": "fecal_complex.zip",
+          "size_bytes": 117289943,
+          "size_mb": 111.856,
+          "checksum": "md5:248030349821f7ec0be27c44102476e6",
+          "url": "https://zenodo.org/api/records/10964193/files/fecal_complex.zip/content"
+        }
+      ],
+      "throughput_probe_file": "e_coli_K12.zip",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 1932519,
+        "elapsed_sec": 0.408,
+        "throughput_mb_s": 1.226
+      }
+    }
+  ],
+  "geo": [
+    {
+      "accession": "GSE95211",
+      "note": "Pillar 2 candidate: Lalanne et al. 2018 Rend-seq cross-species atlas",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95211&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95211/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "Evolutionary Convergence of Pathway-specific Enzyme Expression Stoichiometry",
+      "organisms": [
+        "Bacillus subtilis subsp. subtilis str. 168",
+        "Caulobacter vibrioides",
+        "Escherichia coli str. K-12 substr. MG1655",
+        "Vibrio natriegens NBRC 15636 = ATCC 14048 = DSM 759"
+      ],
+      "n_samples": 21,
+      "summary": "Coexpression of proteins in response to pathway-inducing signals is the founding paradigm of gene regulation. Yet, it remains unexplored whether the relative abundance of coregulated proteins requires precise tuning. Here we present large-scale analyses of protein stoichiometry and corresponding regulatory strategies for 21 pathways and 67-224 operons in divergent bacteria separated by 0.6-2 billion years. Using end-enriched RNA-sequencing (Rend-seq) with single-nucleotide resolution, we found that many bacterial gene clusters encoding conserved pathways have undergone massive divergence in transcript abundance and architectures via remodeling of internal promoters and terminators. Remarkably, these evolutionary changes are compensated post-transcriptionally to maintain preferred stoichiom",
+      "overall_design": "Three ribosome profiling datasets (two in Bacillus subtilis and one in Vibrio natriegens). Eighteen Rend-seq data sets (Esherichia coli,  Bacillus subtilis, Vibrio natriegens, and Caulobacter crescentus, including mutants and different library preparations).",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95211/suppl/GSE95211_RAW.tar"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE95211_RAW.tar",
+          "size_display": "247M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95211/suppl/GSE95211_RAW.tar"
+        },
+        {
+          "name": "filelist.txt",
+          "size_display": "12K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE95nnn/GSE95211/suppl/filelist.txt"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM2500125",
+          "title": "Bacillus_subtilis_ribosome_profiling_LB",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500125/suppl/GSM2500125_Bacillus_subtilis_ribosome_profiling_LB_pooled_f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500125/suppl/GSM2500125_Bacillus_subtilis_ribosome_profiling_LB_pooled_r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500126",
+          "title": "Vibrio_natriegens_ribosome_profiling_MOPS_comp_3NaCl",
+          "organism": "Vibrio natriegens NBRC 15636 = ATCC 14048 = DSM 759",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500126/suppl/GSM2500126_Vibrio_natriegens_ribosome_profiling_MOPS_comp_3NaCl_chr1_f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500126/suppl/GSM2500126_Vibrio_natriegens_ribosome_profiling_MOPS_comp_3NaCl_chr1_r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500126/suppl/GSM2500126_Vibrio_natriegens_ribosome_profiling_MOPS_comp_3NaCl_chr2_f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500126/suppl/GSM2500126_Vibrio_natriegens_ribosome_profiling_MOPS_comp_3NaCl_chr2_r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500127",
+          "title": "Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500127/suppl/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2500128",
+          "title": "Bacillus_subtilis_WT_Rend_seq_LB_50s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500128/suppl/GSM2500128_Bacillus_subtilis_WT_Rend_seq_LB_50s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500128/suppl/GSM2500128_Bacillus_subtilis_WT_Rend_seq_LB_50s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500128/suppl/GSM2500128_Bacillus_subtilis_WT_Rend_seq_LB_50s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500128/suppl/GSM2500128_Bacillus_subtilis_WT_Rend_seq_LB_50s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500129",
+          "title": "Bacillus_subtilis_WT_Rend_seq_LB_100s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500129/suppl/GSM2500129_Bacillus_subtilis_WT_Rend_seq_LB_100s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500129/suppl/GSM2500129_Bacillus_subtilis_WT_Rend_seq_LB_100s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500129/suppl/GSM2500129_Bacillus_subtilis_WT_Rend_seq_LB_100s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500129/suppl/GSM2500129_Bacillus_subtilis_WT_Rend_seq_LB_100s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500130",
+          "title": "Bacillus_subtilis_WT_Rend_seq_LB_200s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500130/suppl/GSM2500130_Bacillus_subtilis_WT_Rend_seq_LB_200s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500130/suppl/GSM2500130_Bacillus_subtilis_WT_Rend_seq_LB_200s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500130/suppl/GSM2500130_Bacillus_subtilis_WT_Rend_seq_LB_200s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500130/suppl/GSM2500130_Bacillus_subtilis_WT_Rend_seq_LB_200s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500131",
+          "title": "Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled",
+          "organism": "Escherichia coli str. K-12 substr. MG1655",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500131/suppl/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2500132",
+          "title": "Bacillus_subtilis_rho_Rend_seq_LB_25s_frag_pooled",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500132/suppl/GSM2500132_Bacillus_subtilis_rho_Rend_seq_LB_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500132/suppl/GSM2500132_Bacillus_subtilis_rho_Rend_seq_LB_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500132/suppl/GSM2500132_Bacillus_subtilis_rho_Rend_seq_LB_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500132/suppl/GSM2500132_Bacillus_subtilis_rho_Rend_seq_LB_25s_frag_pooled_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500133",
+          "title": "Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_1",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM2500134",
+          "title": "Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_2",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500134/suppl/GSM2500134_Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_3f_pooled.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500134/suppl/GSM2500134_Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_3r_pooled.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500134/suppl/GSM2500134_Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_5f_pooled.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500134/suppl/GSM2500134_Bacillus_subtilis_pnpA_Rend_seq_LB_105s_frag_5r_pooled.wig.gz"
+        },
+        {
+          "gsm": "GSM2500135",
+          "title": "Bacillus_subtilis_rph_Rend_seq_LB_105s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500135/suppl/GSM2500135_Bacillus_subtilis_rph_Rend_seq_LB_105s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500135/suppl/GSM2500135_Bacillus_subtilis_rph_Rend_seq_LB_105s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500135/suppl/GSM2500135_Bacillus_subtilis_rph_Rend_seq_LB_105s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500135/suppl/GSM2500135_Bacillus_subtilis_rph_Rend_seq_LB_105s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500136",
+          "title": "Bacillus_subtilis_rnr_Rend_seq_LB_105s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500136/suppl/GSM2500136_Bacillus_subtilis_rnr_Rend_seq_LB_105s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500136/suppl/GSM2500136_Bacillus_subtilis_rnr_Rend_seq_LB_105s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500136/suppl/GSM2500136_Bacillus_subtilis_rnr_Rend_seq_LB_105s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500136/suppl/GSM2500136_Bacillus_subtilis_rnr_Rend_seq_LB_105s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2500137",
+          "title": "Bacillus_subtilis_yhaM_Rend_seq_LB_105s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500137/suppl/GSM2500137_Bacillus_subtilis_yhaM_Rend_seq_LB_105s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500137/suppl/GSM2500137_Bacillus_subtilis_yhaM_Rend_seq_LB_105s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500137/suppl/GSM2500137_Bacillus_subtilis_yhaM_Rend_seq_LB_105s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2500nnn/GSM2500137/suppl/GSM2500137_Bacillus_subtilis_yhaM_Rend_seq_LB_105s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2971248",
+          "title": "Bacillus_subtilis_Delta_sU_ylqC_yqlD_ribosome_profiling_LB",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971248/suppl/GSM2971248_Bacillus_subtilis_Delta_sU_ylqC_yqlD_ribosome_profiling_LB_f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971248/suppl/GSM2971248_Bacillus_subtilis_Delta_sU_ylqC_yqlD_ribosome_profiling_LB_r.wig.gz"
+        },
+        {
+          "gsm": "GSM2971249",
+          "title": "Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_25s_frag",
+          "organism": "Vibrio natriegens NBRC 15636 = ATCC 14048 = DSM 759",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr1_25s_frag_pooled_5r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971249/suppl/GSM2971249_Vibrio_natriegens_Rend_seq_MOPS_comp_3NaCl_chr2_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2971250",
+          "title": "Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971250/suppl/GSM2971250_Bacillus_subtilis_WT_Rend_seq_5_exo_LB_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2971251",
+          "title": "Caulobacter_crescentus_Rend_seq_PYE_25s_frag",
+          "organism": "Caulobacter vibrioides",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971251/suppl/GSM2971251_Caulobacter_crescentus_Rend_seq_PYE_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2971252",
+          "title": "Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag",
+          "organism": "Escherichia coli str. K-12 substr. MG1655",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_3f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_3r_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_5f_no_shadow.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_5r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971252/suppl/GSM2971252_Escherichia_coli_WT_Rend_seq_5_exo_MOPS_comp_25s_frag_pooled_5r_no_shadow.wig.gz"
+        },
+        {
+          "gsm": "GSM2971253",
+          "title": "Escherichia_coli_pnp_Rend_seq_MOPS_comp_25s_frag",
+          "organism": "Escherichia coli str. K-12 substr. MG1655",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971253/suppl/GSM2971253_Escherichia_coli_pnp_Rend_seq_MOPS_comp_25s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971253/suppl/GSM2971253_Escherichia_coli_pnp_Rend_seq_MOPS_comp_25s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971253/suppl/GSM2971253_Escherichia_coli_pnp_Rend_seq_MOPS_comp_25s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971253/suppl/GSM2971253_Escherichia_coli_pnp_Rend_seq_MOPS_comp_25s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2971254",
+          "title": "Escherichia_coli_rnb_Rend_seq_MOPS_comp_25s_frag",
+          "organism": "Escherichia coli str. K-12 substr. MG1655",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971254/suppl/GSM2971254_Escherichia_coli_rnb_Rend_seq_MOPS_comp_25s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971254/suppl/GSM2971254_Escherichia_coli_rnb_Rend_seq_MOPS_comp_25s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971254/suppl/GSM2971254_Escherichia_coli_rnb_Rend_seq_MOPS_comp_25s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971254/suppl/GSM2971254_Escherichia_coli_rnb_Rend_seq_MOPS_comp_25s_frag_5r.wig.gz"
+        },
+        {
+          "gsm": "GSM2971255",
+          "title": "Bacillus_subtilis_pnpA_Rend_seq_LB_25s_frag",
+          "organism": "Bacillus subtilis subsp. subtilis str. 168",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971255/suppl/GSM2971255_Bacillus_subtilis_pnpA_Rend_seq_LB_25s_frag_3f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971255/suppl/GSM2971255_Bacillus_subtilis_pnpA_Rend_seq_LB_25s_frag_3r.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971255/suppl/GSM2971255_Bacillus_subtilis_pnpA_Rend_seq_LB_25s_frag_5f.wig.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2971nnn/GSM2971255/suppl/GSM2971255_Bacillus_subtilis_pnpA_Rend_seq_LB_25s_frag_5r.wig.gz"
+        }
+      ],
+      "throughput_probe_file": "GSE95211_RAW.tar",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 258846720,
+        "elapsed_sec": 0.636,
+        "throughput_mb_s": 0.786
+      }
+    },
+    {
+      "accession": "GSE188366",
+      "note": "Pillar 2 candidate: Babitzke lab B. subtilis Term-seq (WT/rho/nusA/nusG)",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE188366&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE188nnn/GSE188366/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "Rho stimulates both Rho-dependent and intrinsic termination in Bacillus subtilis",
+      "organisms": [
+        "Bacillus subtilis"
+      ],
+      "n_samples": 32,
+      "summary": "In this work we conducted Term-seq on Wild Type B. subtilis, and strains compromosing all logical mutations in all combinations of the genes that encode for NusA, NusG, and Rho, where we developed the first transcription termination atlas. We used this atlas to find that Rho can stimulate intrinsic termination in B. subtilis and we recapitulated this finding in vitro to dissect the mechanism.",
+      "overall_design": "Term-seq on Wild Type B. subtilis, and strains compromosing all logical mutations in all combinations of the genes that encode for NusA, NusG, and Rho, as well as a KOW domain deletion strain of NusG +/- a rho deletion allele, followed by in vitro follow-up",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE188nnn/GSE188366/suppl/GSE188366_RAW.tar"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE188366_RAW.tar",
+          "size_display": "1.7M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE188nnn/GSE188366/suppl/GSE188366_RAW.tar"
+        },
+        {
+          "name": "filelist.txt",
+          "size_display": "2.5K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE188nnn/GSE188366/suppl/filelist.txt"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM5678284",
+          "title": "Term-Seq WT-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678284/suppl/GSM5678284_WT_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678285",
+          "title": "Term-Seq WT-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678285/suppl/GSM5678285_WT_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678286",
+          "title": "Term-Seq WT-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678286/suppl/GSM5678286_WT_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678287",
+          "title": "Term-Seq dG-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678287/suppl/GSM5678287_G_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678288",
+          "title": "Term-Seq dG-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678288/suppl/GSM5678288_G_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678289",
+          "title": "Term-Seq dG-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678289/suppl/GSM5678289_G_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678290",
+          "title": "Term-Seq dA-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678290/suppl/GSM5678290_A_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678291",
+          "title": "Term-Seq dR-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678291/suppl/GSM5678291_R_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678292",
+          "title": "Term-Seq dR-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678292/suppl/GSM5678292_R_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678293",
+          "title": "Term-Seq dR-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678293/suppl/GSM5678293_R_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678294",
+          "title": "Term-Seq dK-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678294/suppl/GSM5678294_K_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678295",
+          "title": "Term-Seq dK-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678295/suppl/GSM5678295_K_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678296",
+          "title": "Term-Seq dK-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678296/suppl/GSM5678296_K_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678297",
+          "title": "Term-Seq dKR-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678297/suppl/GSM5678297_KR_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678298",
+          "title": "Term-Seq dKR-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678298/suppl/GSM5678298_KR_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678299",
+          "title": "Term-Seq dKR-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678299/suppl/GSM5678299_KR_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678300",
+          "title": "Term-Seq dAR-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678300/suppl/GSM5678300_AR_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678301",
+          "title": "Term-Seq dAR-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678301/suppl/GSM5678301_AR_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678302",
+          "title": "Term-Seq dAR-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678302/suppl/GSM5678302_AR_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678303",
+          "title": "Term-Seq dAG-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678303/suppl/GSM5678303_AG_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678304",
+          "title": "Term-Seq dGR-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678304/suppl/GSM5678304_GR_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678305",
+          "title": "Term-Seq dGR-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678305/suppl/GSM5678305_GR_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678306",
+          "title": "Term-Seq dGR-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678306/suppl/GSM5678306_GR_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678307",
+          "title": "Term-Seq dAGR-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678307/suppl/GSM5678307_AGR_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678308",
+          "title": "Term-Seq dAGR-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678308/suppl/GSM5678308_AGR_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM5678309",
+          "title": "Term-Seq dAGR-3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5678nnn/GSM5678309/suppl/GSM5678309_AGR_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM6166410",
+          "title": "Term-Seq dPNP_1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6166nnn/GSM6166410/suppl/GSM6166410_dPNP_1_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM6166411",
+          "title": "Term-Seq dPNP_2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6166nnn/GSM6166411/suppl/GSM6166411_dPNP_2_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM6166412",
+          "title": "Term-Seq dPNP_3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6166nnn/GSM6166412/suppl/GSM6166412_dPNP_3_Term-ends.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM6166413",
+          "title": "Term-Seq dPNP_dRho_1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM6166nnn/GSM6166413/suppl/GSM6166413_dPNP_dRho_1_Term-ends.bedgraph.gz"
+        }
+      ],
+      "throughput_probe_file": "GSE188366_RAW.tar",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 1792000,
+        "elapsed_sec": 1.472,
+        "throughput_mb_s": 0.34
+      }
+    },
+    {
+      "accession": "GSE154522",
+      "note": "Pillar 2 candidate: Babitzke lab B. subtilis Term-seq (NusA/NusG)",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154522&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE154nnn/GSE154522/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "NusG is an intrinsic transcription termination factor that stimulates motility and cooperatively coordinates global gene expression with NusA",
+      "organisms": [
+        "Bacillus subtilis"
+      ],
+      "n_samples": 8,
+      "summary": "In this work we conducted Term-seq on Wild Type, NusA depletion, nusG deletion, and NusA depletion nusG deletion strains of B. subtilis. Using this approach, we found that NusG is an intrinsic termination factor that works single and cooperatively with NusA.",
+      "overall_design": "Term-seq on Wild Type, NusA depletion, nusG deletion, and NusA depletion nusG deletion strains of B. subtilis followed by in vitro and physiological follow-up",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE154nnn/GSE154522/suppl/GSE154522_RAW.tar"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE154522_RAW.tar",
+          "size_display": "111M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE154nnn/GSE154522/suppl/GSE154522_RAW.tar"
+        },
+        {
+          "name": "filelist.txt",
+          "size_display": "1.4K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE154nnn/GSE154522/suppl/filelist.txt"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM4672499",
+          "title": "WT-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672499/suppl/GSM4672499_WT_1_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672499/suppl/GSM4672499_WT_1_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672500",
+          "title": "dA-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672500/suppl/GSM4672500_dA_1_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672500/suppl/GSM4672500_dA_1_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672501",
+          "title": "dG-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672501/suppl/GSM4672501_dG_1_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672501/suppl/GSM4672501_dG_1_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672502",
+          "title": "dAdG-1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672502/suppl/GSM4672502_dAdG_1_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672502/suppl/GSM4672502_dAdG_1_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672503",
+          "title": "WT-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672503/suppl/GSM4672503_WT_2_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672503/suppl/GSM4672503_WT_2_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672504",
+          "title": "dA-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672504/suppl/GSM4672504_dA_2_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672504/suppl/GSM4672504_dA_2_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672505",
+          "title": "dG-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672505/suppl/GSM4672505_dG_2_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672505/suppl/GSM4672505_dG_2_final_peaks.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM4672506",
+          "title": "dAdG-2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672506/suppl/GSM4672506_dAdG_2_final_coverage.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM4672nnn/GSM4672506/suppl/GSM4672506_dAdG_2_final_peaks.bedgraph.gz"
+        }
+      ],
+      "throughput_probe_file": "GSE154522_RAW.tar",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 115947520,
+        "elapsed_sec": 0.674,
+        "throughput_mb_s": 0.742
+      }
+    },
+    {
+      "accession": "GSE147611",
+      "note": "Legacy blueprint check (expected non-Term-seq RNET-seq \u2014 verify to drop)",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE147611&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "Nascent RNA sequencing identifies a widespread sigma70-dependent pausing regulated by Gre factors in bacteria",
+      "organisms": [
+        "Escherichia coli str. K-12 substr. W3110"
+      ],
+      "n_samples": 14,
+      "summary": "Promoter-proximal pausing regulates eukaryotic gene expression and serves as checkpoints to assemble elongation/splicing machinery. Little is known how broadly this type of pausing regulates transcription in bacteria. We apply nascent elongating transcript sequencing combined with RNase I footprinting for genome-wide analysis of \u03c370-dependent transcription pauses in Escherichia coli. Retention of \u03c370 induces strong backtracked pauses at a 10-20-bp distance from many promoters. The pauses in the 10-15-bp register of the promoter are dictated by the canonical -10 element, 6-7 nt spacer and \u201cYR+1Y\u201d motif centered at the transcription start site. The promoters for the pauses in the 16-20-bp register contain an additional -10-like sequence recognized by \u03c370. Our in vitro analysis reveals that D",
+      "overall_design": "To identify the genome-wide \u03c370-dependent pause sites, RNET-seq were performed using the E. coli strains \u03c370-WT, \u03c370-greAB-, \u03b2'-WT and \u03b2'-greAB- with His-tag fusion to RpoD (\u03c370) and RpoC (\u03b2\u2019) in parallel. The RNAP-DNA-RNA ternary complex immobilized by Ni-NTA agarose beads was treated by DNase I and RNase I to obtain the RNA footprints protected by RNAP. RNA-seq were performed using the same strains and conditions to monitor the changes of gene transcription.",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_and_sigma70greAB-_TPM.csv.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+          "size_display": "1.2M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+          "size_display": "1.1M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+          "size_display": "1.2M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+          "size_display": "1.2M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_betaprime_greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+          "size_display": "1.1M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+          "size_display": "1.0M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_sigma70WT_and_sigma70greAB-_TPM.csv.gz",
+          "size_display": "155K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70WT_and_sigma70greAB-_TPM.csv.gz"
+        },
+        {
+          "name": "GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+          "size_display": "586K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz"
+        },
+        {
+          "name": "GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz",
+          "size_display": "565K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE147nnn/GSE147611/suppl/GSE147611_sigma70greAB-_RNET-seq_rep1_5prime_R1_positive_strand.wig.gz"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM4435417",
+          "title": "sigma70WT_RNET-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435418",
+          "title": "sigma70WT_RNET-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435419",
+          "title": "sigma70greAB-_RNET-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435420",
+          "title": "sigma70greAB-_RNET-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435421",
+          "title": "beta'WT_RNET-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435422",
+          "title": "beta'WT_RNET-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435423",
+          "title": "beta'greAB-_RNET-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435424",
+          "title": "beta'greAB-_RNET-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435425",
+          "title": "sigma70WT_RNA-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435426",
+          "title": "sigma70WT_RNA-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435427",
+          "title": "sigma70WT_RNA-seq_rep3",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435428",
+          "title": "sigma70greAB-_RNA-seq_rep1",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435429",
+          "title": "sigma70greAB-_RNA-seq_rep2",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM4435430",
+          "title": "sigma70greAB-_RNA-seq_rep3",
+          "organism": "Escherichia coli str. K-12 substr. W3110",
+          "suppl": "NONE"
+        }
+      ],
+      "throughput_probe_file": "GSE147611_betaprime_WT_RNET-seq_rep1_5prime_R1_negative_strand.wig.gz",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 1219062,
+        "elapsed_sec": 0.626,
+        "throughput_mb_s": 0.799
+      }
+    },
+    {
+      "accession": "GSE67058",
+      "note": "Pillar 2 candidate check: Dar et al. Term-seq",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE67058&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "NusA-dependent Transcription Termination Prevents Global Misregulation of Gene Expression",
+      "organisms": [
+        "Bacillus subtilis"
+      ],
+      "n_samples": 12,
+      "summary": "Canonical bacterial intrinsic terminators do not require additional factors for efficient transcription termination, although the general transcription elongation factor NusA was known to increase the termination efficiency slightly in vitro. We found that the effect of NusA varies widely among different terminators and identified a subclass of weak non-canonical terminators that largely depend on NusA for recognition by RNA polymerase. Using genome-wide 3\u2019 end-mapping on an engineered Bacillus subtilis NusA depletion strain, we identified >2000 intrinsic terminators, hundreds of which are NusA-dependent. Our in vitro and in vivo characterization showed that terminators with weak RNA hairpins and distal U-tract interruptions tend to be NusA-dependent. Our observations indicate that the let",
+      "overall_design": "3' end-mapping and mRNA profiling of stationary phase B. subtilis NusA-depletion (PLBS802) strain in NusA expressing and depleted conditions, 6 replicates each.",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_RAW.tar",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_deseq-diffExp-vals.txt.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_edgePro_counts.txt.gz",
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_terminators.txt.gz"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE67058_RAW.tar",
+          "size_display": "173M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_RAW.tar"
+        },
+        {
+          "name": "GSE67058_deseq-diffExp-vals.txt.gz",
+          "size_display": "273K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_deseq-diffExp-vals.txt.gz"
+        },
+        {
+          "name": "GSE67058_edgePro_counts.txt.gz",
+          "size_display": "105K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_edgePro_counts.txt.gz"
+        },
+        {
+          "name": "GSE67058_terminators.txt.gz",
+          "size_display": "63K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/GSE67058_terminators.txt.gz"
+        },
+        {
+          "name": "filelist.txt",
+          "size_display": "2.0K",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE67nnn/GSE67058/suppl/filelist.txt"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM1637661",
+          "title": "Plus_NusA_1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637661/suppl/GSM1637661_Plus_NusA_1.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637661/suppl/GSM1637661_Plus_NusA_1_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637662",
+          "title": "Plus_NusA_2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637662/suppl/GSM1637662_Plus_NusA_2.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637662/suppl/GSM1637662_Plus_NusA_2_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637663",
+          "title": "Plus_NusA_3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637663/suppl/GSM1637663_Plus_NusA_3.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637663/suppl/GSM1637663_Plus_NusA_3_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637664",
+          "title": "Plus_NusA_4",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637664/suppl/GSM1637664_Plus_NusA_4.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637664/suppl/GSM1637664_Plus_NusA_4_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637665",
+          "title": "Plus_NusA_5",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637665/suppl/GSM1637665_Plus_NusA_5.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637665/suppl/GSM1637665_Plus_NusA_5_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637666",
+          "title": "Plus_NusA_6",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637666/suppl/GSM1637666_Plus_NusA_6.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637666/suppl/GSM1637666_Plus_NusA_6_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637667",
+          "title": "No_NusA_1",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637667/suppl/GSM1637667_No_NusA_1.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637667/suppl/GSM1637667_No_NusA_1_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637668",
+          "title": "No_NusA_2",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637668/suppl/GSM1637668_No_NusA_2.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637668/suppl/GSM1637668_No_NusA_2_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637669",
+          "title": "No_NusA_3",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637669/suppl/GSM1637669_No_NusA_3.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637669/suppl/GSM1637669_No_NusA_3_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637670",
+          "title": "No_NusA_4",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637670/suppl/GSM1637670_No_NusA_4.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637670/suppl/GSM1637670_No_NusA_4_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637671",
+          "title": "No_NusA_5",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637671/suppl/GSM1637671_No_NusA_5.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637671/suppl/GSM1637671_No_NusA_5_oligo.bedgraph.gz"
+        },
+        {
+          "gsm": "GSM1637672",
+          "title": "No_NusA_6",
+          "organism": "Bacillus subtilis",
+          "suppl": "ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637672/suppl/GSM1637672_No_NusA_6.bedgraph.gz; ftp://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1637nnn/GSM1637672/suppl/GSM1637672_No_NusA_6_oligo.bedgraph.gz"
+        }
+      ],
+      "throughput_probe_file": "GSE67058_RAW.tar",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 181135360,
+        "elapsed_sec": 0.648,
+        "throughput_mb_s": 0.771
+      }
+    },
+    {
+      "accession": "GSE109766",
+      "note": "Pillar 2 candidate check: Bacterial Term-seq",
+      "self_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE109766&targ=self&form=text&view=quick",
+      "suppl_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE109nnn/GSE109766/suppl/",
+      "ok": true,
+      "http_status": 200,
+      "title": "High-resolution RNA 3\u2019-ends mapping of bacterial rho-dependent transcripts",
+      "organisms": [
+        "Escherichia coli"
+      ],
+      "n_samples": 3,
+      "summary": "Transcription termination in bacteria can occur either via Rho-dependent or independent (intrinsic) mechanisms. Intrinsic terminators are composed of a stem-loop RNA structure followed by a uridine stretch and are known to terminate in a precise manner. In contrast, Rho-dependent terminators have more loosely defined characteristics and are thought to terminate in a diffuse manner. While transcripts ending in an intrinsic terminator are protected from 3\u2019-5\u2019 exonuclease digestion due to the stem-loop structure of the terminator, it remains unclear what protects Rho-dependent transcripts from being degraded. In this study, we mapped the exact steady-state RNA 3\u2019 ends of hundreds of E. coli genes terminated either by Rho-dependent or independent mechanisms. We found that transcripts generated",
+      "overall_design": "Three replicates",
+      "series_suppl_meta": [
+        "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE109nnn/GSE109766/suppl/GSE109766_ecoli_termseq_rep1-3.counts_per_position.txt.gz"
+      ],
+      "ftp_suppl_files": [
+        {
+          "name": "GSE109766_ecoli_termseq_rep1-3.counts_per_position.txt.gz",
+          "size_display": "1.0M",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE109nnn/GSE109766/suppl/GSE109766_ecoli_termseq_rep1-3.counts_per_position.txt.gz"
+        }
+      ],
+      "sample_preview": [
+        {
+          "gsm": "GSM2966927",
+          "title": "ecoli_termseq_rep1",
+          "organism": "Escherichia coli",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM2966928",
+          "title": "ecoli_termseq_rep2",
+          "organism": "Escherichia coli",
+          "suppl": "NONE"
+        },
+        {
+          "gsm": "GSM2966929",
+          "title": "ecoli_termseq_rep3",
+          "organism": "Escherichia coli",
+          "suppl": "NONE"
+        }
+      ],
+      "throughput_probe_file": "GSE109766_ecoli_termseq_rep1-3.counts_per_position.txt.gz",
+      "throughput_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 524288,
+        "total_size_bytes": 1067437,
+        "elapsed_sec": 0.607,
+        "throughput_mb_s": 0.824
+      }
+    }
+  ],
+  "refseq": [
+    {
+      "label": "Streptomyces_coelicolor_A3_2",
+      "assembly": "GCF_000203835.1_ASM20383v1",
+      "role": "~72% GC high-GC null anchor",
+      "fna_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/203/835/GCF_000203835.1_ASM20383v1/GCF_000203835.1_ASM20383v1_genomic.fna.gz",
+      "gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/203/835/GCF_000203835.1_ASM20383v1/GCF_000203835.1_ASM20383v1_genomic.gff.gz",
+      "ok": true,
+      "fna_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 262144,
+        "total_size_bytes": 2532350,
+        "elapsed_sec": 0.553,
+        "throughput_mb_s": 0.452
+      },
+      "gff_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 131072,
+        "total_size_bytes": 652554,
+        "elapsed_sec": 0.439,
+        "throughput_mb_s": 0.285
+      }
+    },
+    {
+      "label": "Escherichia_coli_K12_MG1655",
+      "assembly": "GCF_000005845.2_ASM584v2",
+      "role": "~51% GC mid-GC null + DEV reference",
+      "fna_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz",
+      "gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.gff.gz",
+      "ok": true,
+      "fna_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 262144,
+        "total_size_bytes": 1379902,
+        "elapsed_sec": 0.522,
+        "throughput_mb_s": 0.479
+      },
+      "gff_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 131072,
+        "total_size_bytes": 387627,
+        "elapsed_sec": 0.452,
+        "throughput_mb_s": 0.276
+      }
+    },
+    {
+      "label": "Bacillus_subtilis_168",
+      "assembly": "GCF_000009045.1_ASM904v1",
+      "role": "~43.5% GC mid-low GC null + DEV/VAL reference",
+      "fna_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/045/GCF_000009045.1_ASM904v1/GCF_000009045.1_ASM904v1_genomic.fna.gz",
+      "gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/045/GCF_000009045.1_ASM904v1/GCF_000009045.1_ASM904v1_genomic.gff.gz",
+      "ok": true,
+      "fna_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 262144,
+        "total_size_bytes": 1248396,
+        "elapsed_sec": 0.539,
+        "throughput_mb_s": 0.464
+      },
+      "gff_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 131072,
+        "total_size_bytes": 550736,
+        "elapsed_sec": 0.438,
+        "throughput_mb_s": 0.285
+      }
+    },
+    {
+      "label": "Clostridioides_difficile_630",
+      "assembly": "GCF_000009205.2_ASM920v2",
+      "role": "~29% GC low-GC null anchor",
+      "fna_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/205/GCF_000009205.2_ASM920v2/GCF_000009205.2_ASM920v2_genomic.fna.gz",
+      "gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/009/205/GCF_000009205.2_ASM920v2/GCF_000009205.2_ASM920v2_genomic.gff.gz",
+      "ok": true,
+      "fna_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 262144,
+        "total_size_bytes": 1214632,
+        "elapsed_sec": 0.54,
+        "throughput_mb_s": 0.463
+      },
+      "gff_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 131072,
+        "total_size_bytes": 342592,
+        "elapsed_sec": 0.508,
+        "throughput_mb_s": 0.246
+      }
+    },
+    {
+      "label": "Mycoplasma_capricolum_ATCC_27343",
+      "assembly": "GCF_000012765.1_ASM1276v1",
+      "role": "~24% GC extreme low-GC null anchor",
+      "fna_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/765/GCF_000012765.1_ASM1276v1/GCF_000012765.1_ASM1276v1_genomic.fna.gz",
+      "gff_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/012/765/GCF_000012765.1_ASM1276v1/GCF_000012765.1_ASM1276v1_genomic.gff.gz",
+      "ok": true,
+      "fna_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 262144,
+        "total_size_bytes": 274838,
+        "elapsed_sec": 0.521,
+        "throughput_mb_s": 0.48
+      },
+      "gff_probe": {
+        "ok": true,
+        "http_status": 206,
+        "bytes_read": 77777,
+        "total_size_bytes": 77777,
+        "elapsed_sec": 0.43,
+        "throughput_mb_s": 0.172
+      }
+    }
+  ]
+}
