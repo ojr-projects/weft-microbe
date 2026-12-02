@@ -1,0 +1,115 @@
+{
+  "ninemer_eb_lookup": {
+    "source": "results/cp0_splits_and_power.json -> pillar1.arm_1b_audit_caller_WGA",
+    "k12_fit_unthinned_n": 576317,
+    "k12_occupied_9mers": 62090,
+    "out_of_strain_r2_Psph_WGA_DEV": 0.01354,
+    "out_of_strain_r2_DC3000_WGA_VAL_DEV": 0.00796
+  },
+  "trimer_dinuc_gc_null": {
+    "per_genome": {
+      "S_coelicolor_72GC": {
+        "n_windows": 2000,
+        "n_splits": 200,
+        "mean_auc": 0.4937,
+        "rate_p_le_005": 0.07
+      },
+      "E_coli_51GC": {
+        "n_windows": 2000,
+        "n_splits": 200,
+        "mean_auc": 0.4962,
+        "rate_p_le_005": 0.07
+      },
+      "B_subtilis_43GC": {
+        "n_windows": 2000,
+        "n_splits": 200,
+        "mean_auc": 0.4933,
+        "rate_p_le_005": 0.07
+      },
+      "C_difficile_29GC": {
+        "n_windows": 2000,
+        "n_splits": 200,
+        "mean_auc": 0.4929,
+        "rate_p_le_005": 0.04
+      },
+      "M_capricolum_24GC": {
+        "n_windows": 900,
+        "n_splits": 200,
+        "mean_auc": 0.4936,
+        "rate_p_le_005": 0.085
+      }
+    },
+    "pooled_rate_p_le_005": 0.067,
+    "pooled_n": 1000,
+    "pooled_ci95": [
+      0.0523,
+      0.0843
+    ],
+    "pooled_p_binom_gt_005": 0.010591310429652853
+  },
+  "trimer_dinuc_gc_synthetic_hairpins": {
+    "auc": 0.7257,
+    "p_mannwhitney": 5.479549840185387e-22
+  },
+  "mfe_utract_2A_Ecoli_TE_DEV": {
+    "rows": "Pillar 2A E. coli Rend-seq TE (DEV, thinned)",
+    "n_dev_thinned": 1348,
+    "features": [
+      "mfe_kcal_-35..0",
+      "u_count_-8..0",
+      "longest_u_run_-12..+4",
+      "gc_fraction"
+    ],
+    "full_fit_coef": {
+      "intercept": -0.06279,
+      "mfe": -0.03011,
+      "u_count": 0.0193,
+      "u_run": 0.04639,
+      "gc": -0.07012
+    },
+    "oof_r2": 0.4515,
+    "rotation_null_oof_r2_mean": -0.0052,
+    "rotation_null_oof_r2_q95": 0.0,
+    "rotation_null_p": 0.005,
+    "sd_outcome": 0.3941,
+    "sd_oof_residual": 0.2919,
+    "residual_mde": {
+      "mde_80_order1": 0.08407,
+      "mde_80_order2": 0.25741,
+      "mde_80_order1_pre_fix": 0.07281,
+      "mde_80_order2_pre_fix": 0.19306
+    }
+  },
+  "mfe_utract_2B_Bsub_dTE_NusA_DEV": {
+    "rows": "Pillar 2B B. subtilis dTE_NusA (DEV, thinned)",
+    "n_dev_thinned": 201,
+    "features": [
+      "mfe_kcal_-35..0",
+      "u_count_-8..0",
+      "longest_u_run_-12..+4",
+      "gc_fraction"
+    ],
+    "full_fit_coef": {
+      "intercept": 0.10903,
+      "mfe": -0.00481,
+      "u_count": 0.03844,
+      "u_run": -0.019,
+      "gc": -0.31891
+    },
+    "oof_r2": 0.0754,
+    "rotation_null_oof_r2_mean": -0.0447,
+    "rotation_null_oof_r2_q95": -0.0103,
+    "rotation_null_p": 0.005,
+    "sd_outcome": 0.2067,
+    "sd_oof_residual": 0.1988,
+    "residual_mde": {
+      "mde_80_order1": 0.14592,
+      "mde_80_order2": 0.44482,
+      "mde_80_order1_pre_fix": 0.12637,
+      "mde_80_order2_pre_fix": 0.33361
+    }
+  },
+  "viennarna_version": "2.8.0",
+  "generated_utc": "2026-12-02T12:27:22Z",
+  "elapsed_sec": 42.4
+}

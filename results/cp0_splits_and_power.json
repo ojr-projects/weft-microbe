@@ -1,0 +1,314 @@
+{
+  "generated_utc": "2026-12-02T11:57:36Z",
+  "elapsed_sec": 212.89,
+  "pillar1": {
+    "masks": {
+      "Psph": {
+        "length": 5928787,
+        "frac_k50_unique": 0.964,
+        "frac_gff_repeat": 0.0347
+      },
+      "k12": {
+        "length": 4641652,
+        "frac_k50_unique": 0.9775,
+        "frac_gff_repeat": 0.02
+      },
+      "DC3000": {
+        "length": 6397126,
+        "frac_k50_unique": 0.9548,
+        "frac_gff_repeat": 0.0453
+      }
+    },
+    "arm_1a_Psph_CAGCN6CTC": {
+      "n_raw_motifs": 1400,
+      "n_mask_pass": 1353,
+      "n_cov10_duplexes": 1353,
+      "acf": {
+        "41": {
+          "n_pairs": 6,
+          "acf": -0.13688,
+          "se_approx": 0.40825
+        },
+        "100": {
+          "n_pairs": 15,
+          "acf": -0.24864,
+          "se_approx": 0.2582
+        },
+        "250": {
+          "n_pairs": 50,
+          "acf": -0.05901,
+          "se_approx": 0.14142
+        },
+        "500": {
+          "n_pairs": 96,
+          "acf": 0.01916,
+          "se_approx": 0.10206
+        },
+        "1000": {
+          "n_pairs": 181,
+          "acf": -0.00022,
+          "se_approx": 0.07433
+        },
+        "2500": {
+          "n_pairs": 409,
+          "acf": 0.02318,
+          "se_approx": 0.04945
+        },
+        "5000": {
+          "n_pairs": 806,
+          "acf": -0.02576,
+          "se_approx": 0.03522
+        }
+      },
+      "d_thin_bp": 500,
+      "d_thin_rule_satisfied": true,
+      "n_dev_thinned": 1211,
+      "scan_tier": "order1_and_1df_only",
+      "mean_wt_frac": 0.8883,
+      "mean_ydiff": 0.8195,
+      "mean_yko_diff": 0.0073,
+      "sd_ydiff": 0.0918,
+      "var_ydiff": 0.008427,
+      "n_duplexes_both_strands_called": 1353,
+      "pacbio_smrt_present_n": 1211,
+      "pacbio_smrt_missing_frac": 0.0,
+      "mde_80_order1": 0.02762,
+      "mde_80_order2": 0.08432,
+      "mde_80_order1_pre_fix": 0.02392,
+      "mde_80_order2_pre_fix": 0.06324,
+      "abort_rule": "N_dev < 500 OR d_thin rule unsatisfied OR MDE_80%(order1) > 0.15",
+      "abort_triggered": false
+    },
+    "arm_1b_audit_caller_WGA": {
+      "k12_fit_unthinned_n": 576317,
+      "k12_occupied_9mers": 62090,
+      "k12_prior_mean_wga": 0.05448,
+      "baseline_9mer_r2_Psph_DEV": 0.01354,
+      "baseline_9mer_r2_DC3000_VAL": 0.00796,
+      "acf_Psph_resid": {
+        "31": {
+          "n_pairs": 3975229,
+          "acf": 0.07836,
+          "se_approx": 0.0005
+        },
+        "100": {
+          "n_pairs": 12585641,
+          "acf": 0.02947,
+          "se_approx": 0.00028
+        },
+        "250": {
+          "n_pairs": 22866382,
+          "acf": 0.02403,
+          "se_approx": 0.00021
+        },
+        "500": {
+          "n_pairs": 23118258,
+          "acf": 0.02086,
+          "se_approx": 0.00021
+        },
+        "1000": {
+          "n_pairs": 22970941,
+          "acf": 0.01648,
+          "se_approx": 0.00021
+        },
+        "2500": {
+          "n_pairs": 23202166,
+          "acf": 0.01183,
+          "se_approx": 0.00021
+        },
+        "5000": {
+          "n_pairs": 23333093,
+          "acf": 0.00839,
+          "se_approx": 0.00021
+        }
+      },
+      "n_unthinned_dev": 1173210,
+      "d_thin_bp": 100,
+      "d_thin_rule_satisfied": true,
+      "n_dev_thinned": 54392,
+      "n_val_thinned": 57854,
+      "scan_tier": "order1_order2_order3(min_exp=5)",
+      "sd_resid_dev": 0.12634,
+      "var_resid_dev": 0.0159627,
+      "mde_80_order1": 0.00551,
+      "mde_80_order2": 0.01709,
+      "mde_80_order1_pre_fix": 0.00477,
+      "mde_80_order2_pre_fix": 0.01282,
+      "abort_rule": "N_dev < 500 OR d_thin rule unsatisfied OR MDE_80%(order1) > 0.05",
+      "abort_triggered": false
+    },
+    "manifests": {
+      "DEV": {
+        "path": "splits/p1_dev_manifest.tsv",
+        "sha256": "2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae"
+      },
+      "VAL_DEV": {
+        "path": "splits/p1_val_dev_manifest.tsv",
+        "sha256": "12380cfc24294cf2966c5a66b1a422e9277acb2fdf9cef7be9e95a95b705d484"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p1_vault_final_manifest.tsv",
+        "sha256": "4049f4976c2c947bf84f9d3660dad9a287682fe3d2ec04a34bea6e47d837b22e"
+      }
+    }
+  },
+  "pillar2a": {
+    "masks": {
+      "NC_000913.2": {
+        "length": 4639675,
+        "frac_k50_unique": 0.9779,
+        "frac_gff_repeat": 0.028
+      },
+      "NC_000964.3": {
+        "length": 4215606,
+        "frac_k50_unique": 0.9861,
+        "frac_gff_repeat": 0.0144
+      }
+    },
+    "n_ec_peaks_masked": 1696,
+    "n_bs_nonvault_peaks_masked": 1133,
+    "acf_ec_te": {
+      "40": {
+        "n_pairs": 105,
+        "acf": 0.26907,
+        "se_approx": 0.09759
+      },
+      "100": {
+        "n_pairs": 80,
+        "acf": -0.22579,
+        "se_approx": 0.1118
+      },
+      "250": {
+        "n_pairs": 114,
+        "acf": -0.03689,
+        "se_approx": 0.09366
+      },
+      "500": {
+        "n_pairs": 216,
+        "acf": 0.01831,
+        "se_approx": 0.06804
+      },
+      "1000": {
+        "n_pairs": 452,
+        "acf": -0.07366,
+        "se_approx": 0.04704
+      },
+      "2500": {
+        "n_pairs": 966,
+        "acf": -0.0986,
+        "se_approx": 0.03217
+      },
+      "5000": {
+        "n_pairs": 1861,
+        "acf": -0.00089,
+        "se_approx": 0.02318
+      }
+    },
+    "d_thin_bp": 250,
+    "d_thin_rule_satisfied": true,
+    "n_dev_thinned": 1348,
+    "n_val_nonvault_thinned": 874,
+    "scan_tier": "order1_and_1df_only",
+    "sd_te_dev": 0.3941,
+    "var_te_dev": 0.155311,
+    "mde_80_order1": 0.11351,
+    "mde_80_order2": 0.34757,
+    "mde_80_order1_pre_fix": 0.09831,
+    "mde_80_order2_pre_fix": 0.26067,
+    "abort_rule": "N_dev < 500 OR d_thin rule unsatisfied (no MDE cutoff pre-registered for Sub-gates 3A/3C)",
+    "abort_triggered": false,
+    "manifests": {
+      "DEV": {
+        "path": "splits/p2a_dev_manifest.tsv",
+        "sha256": "69be3bde0d53943a92ee7ef0477ca9369d599142edd3391707b1dfbb2ef61490"
+      },
+      "VAL_DEV": {
+        "path": "splits/p2a_val_dev_manifest.tsv",
+        "sha256": "ff267aad983f7a56ef93aa0f8a47578e4fffc0f18eb92b5ed405a9b37ff236c5"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p2a_vault_final_manifest.tsv",
+        "sha256": "68f3bb5e5bf08108129ba217a84501f1750a5c52dff71d6026db5bfc127c6f77"
+      }
+    }
+  },
+  "pillar2b": {
+    "n_dev_pre_thin": 828,
+    "n_val_pre_thin": 289,
+    "acf_dte_dev": {
+      "40": {
+        "n_pairs": 102,
+        "acf": 0.15397,
+        "se_approx": 0.09901
+      },
+      "100": {
+        "n_pairs": 66,
+        "acf": 0.22063,
+        "se_approx": 0.12309
+      },
+      "250": {
+        "n_pairs": 226,
+        "acf": 0.18152,
+        "se_approx": 0.06652
+      },
+      "500": {
+        "n_pairs": 376,
+        "acf": 0.21345,
+        "se_approx": 0.05157
+      },
+      "1000": {
+        "n_pairs": 664,
+        "acf": 0.16824,
+        "se_approx": 0.03881
+      },
+      "2500": {
+        "n_pairs": 1387,
+        "acf": 0.23229,
+        "se_approx": 0.02685
+      },
+      "5000": {
+        "n_pairs": 2592,
+        "acf": 0.18565,
+        "se_approx": 0.01964
+      }
+    },
+    "d_thin_bp": 5000,
+    "d_thin_rule_satisfied": false,
+    "n_dev_thinned": 201,
+    "n_val_thinned": 88,
+    "scan_tier": "DROP_N_LT_500",
+    "sd_dte_dev": 0.2067,
+    "var_dte_dev": 0.042737,
+    "mde_80_order1": 0.15176,
+    "mde_80_order2": 0.4626,
+    "mde_80_order1_pre_fix": 0.13143,
+    "mde_80_order2_pre_fix": 0.34695,
+    "unthinned_reference": {
+      "n": 828,
+      "sd": 0.1743,
+      "mde_80_order1": 0.06304,
+      "mde_80_order2": 0.19217,
+      "mde_80_order1_pre_fix": 0.05459,
+      "mde_80_order2_pre_fix": 0.14412
+    },
+    "abort_rule": "N_dev < 500 OR d_thin rule unsatisfied OR MDE_80%(order1) > 0.20",
+    "abort_triggered": true,
+    "gse67058_nonvault_n": 818,
+    "gse67058_matched_n": 606,
+    "gse67058_dte_pearson_r": 0.5062,
+    "manifests": {
+      "DEV": {
+        "path": "splits/p2b_dev_manifest.tsv",
+        "sha256": "9ea87def6a6f367ba16a60b0eeed3ca2bfc2856a40f51130c9a6875cd9c5c39c"
+      },
+      "VAL_DEV": {
+        "path": "splits/p2b_val_dev_manifest.tsv",
+        "sha256": "6df6a86e11be0d0304ca399afe34a561c404ca97961dd6656708c79ac1eb8ee9"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p2b_vault_final_manifest.tsv",
+        "sha256": "0875229b8e0af014e51af7c71142763dca0d43f33187e1226b1f6e366b418360"
+      }
+    }
+  }
+}

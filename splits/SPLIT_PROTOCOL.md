@@ -39,19 +39,26 @@ Sites on `NC_000964.3` are partitioned by **disjoint 100-kb genomic blocks** (`b
 ---
 
 ## 2. Split Registry & SHA256 Checksums
-*(Populated programmatically during `CP0` before flipping `AUDIT_DEBT = RED` for `HANDOFF_CP0.md`.)*
+*(Populated programmatically during `CP0` by `pilot/cp0_write_registry.py`; do not hand-edit the table between the markers.)*
 
-| Pillar / Arm | Split | Role | Manifest Path | `d_thin` (bp) | Post-Filter $N$ | `MDE_80%` | Deterministic Rule | SHA256 | Seal Status |
-|---|---|---|---|---:|---:|---:|---|---|---|
-| **Pillar 1** (6mA, Zenodo `15165726`) | `DEV` | Gate 1A (`Psph`) & 1B (`k12`→`Psph`) | `splits/p1_dev_manifest.tsv` *(CP0)* | — | — | — | Strains `{Psph, k12}` | `TBD (CP0)` | `OPEN (CP0)` |
-| **Pillar 1** (6mA, Zenodo `15165726`) | `VAL_DEV` | Gate 1A rep & 1B held-out `ΔR²` | `splits/p1_val_dev_manifest.tsv` *(CP0)* | — | — | — | Strain `{DC3000}` | `TBD (CP0)` | `OPEN (CP1+)` |
-| **Pillar 1** (6mA, Zenodo `15165726`) | `VAULT_FINAL` | Single-shot final confirmation | `splits/p1_vault_final_manifest.tsv` *(CP0)* | — | — | — | Strains `{BC, kp}` (file list/MD5 only; unopened) | `TBD (CP0)` | **`SEALED (POST-CP3)`** |
-| **Pillar 2A** (`Rend-seq`, `GSE95211`) | `DEV` | Gate 3A & 3C baseline fit | `splits/p2a_dev_manifest.tsv` *(CP0)* | — | — | — | Species `{E. coli MG1655}` | `TBD (CP0)` | `OPEN (CP0)` |
-| **Pillar 2A** (`Rend-seq`, `GSE95211`) | `VAL_DEV` | Cross-species `RNAfold` `ΔR²` | `splits/p2a_val_dev_manifest.tsv` *(CP0)* | — | — | — | `{B. subtilis 168}` blocks `mod 5 ∈ {0,1,2}` + 5-kb buf | `TBD (CP0)` | `OPEN (CP1+)` |
-| **Pillar 2A** (`Rend-seq`, `GSE95211`) | `VAULT_FINAL` | Single-shot final confirmation | `splits/p2a_vault_final_manifest.tsv` *(CP0)* | — | — | — | Species `{C. vibrioides, V. natriegens}` | `TBD (CP0)` | **`SEALED (POST-CP3)`** |
-| **Pillar 2B** (`Term-seq`, `GSE154522`/`GSE67058`) | `DEV` | Gate 3B (`ΔTE_NusA`) | `splits/p2b_dev_manifest.tsv` *(CP0)* | — | — | — | `NC_000964.3` blocks `mod 5 ∈ {0,1}` + 5-kb buf | `TBD (CP0)` | `OPEN (CP0)` |
-| **Pillar 2B** (`Term-seq`, `GSE154522`/`GSE67058`) | `VAL_DEV` | Gate 3B rep & held-out `ΔR²` | `splits/p2b_val_dev_manifest.tsv` *(CP0)* | — | — | — | `mod 5 == 2` (`GSE154522`) + `mod 5 ∈ {0,1,2}` (`GSE67058`) | `TBD (CP0)` | `OPEN (CP1+)` |
-| **Pillar 2B** (`Term-seq`, `GSE154522`/`GSE67058`) | `VAULT_FINAL` | Single-shot final confirmation | `splits/p2b_vault_final_manifest.tsv` *(CP0)* | — | — | — | `NC_000964.3` blocks `mod 5 ∈ {3,4}` + 5-kb buf | `TBD (CP0)` | **`SEALED (POST-CP3)`** |
+<!-- REGISTRY:BEGIN -->
+*Written by `pilot/cp0_write_registry.py` from `results/cp0_splits_and_power.json` (generated `2026-12-02T11:57:36Z`); hashes recomputed and checked against `splits/SHA256SUMS.txt`. `MDE_80%` is analytical, in outcome units, order 1 / order 2. Arm 1A PacBio `_SMRT.gff` missingness on thinned duplexes: `0.0` (`1211/1211` present).*
+
+| Pillar / Arm | Split | Manifest | `d_thin` (bp) | Post-Filter $N$ | SD(y) [σ²(y)] | `MDE_80%` o1 / o2 | Scan tier | CP0 abort rule | SHA256 | Seal Status | Source (JSON) |
+|---|---|---|---:|---:|---:|---|---|---|---|---|---|
+| **P1 Arm 1A** (`Psph` `CAGCN6CTC` duplexes, `y_diff`) | `DEV` | `splits/p1_dev_manifest.tsv` (arm `1A_Psph_hsdMSR`) | 500 | 1211 | 0.0918 [0.008427] | 0.02762 / 0.08432 | order1_and_1df_only | continue | `2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae` | `OPEN (CP0)` | `pillar1.arm_1a_Psph_CAGCN6CTC` |
+| **P1 Arm 1B** (`Psph` WGA 9-mer residuals) | `DEV` | `splits/p1_dev_manifest.tsv` (arm `1B_Psph_WGA_A`) | 100 | 54392 | 0.12634 [0.0159627] | 0.00551 / 0.01709 | order1_order2_order3(min_exp=5) | continue | `2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae` | `OPEN (CP0)` | `pillar1.arm_1b_audit_caller_WGA` |
+| **P1 Arm 1B** (`DC3000` WGA 9-mer residuals) | `VAL_DEV` | `splits/p1_val_dev_manifest.tsv` | 100 | 57854 | — | — | — | — | `12380cfc24294cf2966c5a66b1a422e9277acb2fdf9cef7be9e95a95b705d484` | `OPEN (CP1+)` | `pillar1.arm_1b_audit_caller_WGA.n_val_thinned` |
+| **P1** (strains `BC`, `kp`) | `VAULT_FINAL` | `splits/p1_vault_final_manifest.tsv` (Zenodo keys + MD5 only) | — | not computed (sealed) | — | — | — | — | `4049f4976c2c947bf84f9d3660dad9a287682fe3d2ec04a34bea6e47d837b22e` | **`SEALED (POST-CP3)`** | — |
+| **P2A** (`GSE95211` *E. coli* 3'-ends, raw TE) | `DEV` | `splits/p2a_dev_manifest.tsv` | 250 | 1348 | 0.3941 [0.155311] | 0.11351 / 0.34757 | order1_and_1df_only | continue | `69be3bde0d53943a92ee7ef0477ca9369d599142edd3391707b1dfbb2ef61490` | `OPEN (CP0)` | `pillar2a` |
+| **P2A** (`GSE95211` *B. subtilis* blocks `mod 5 ∈ {0,1,2}`) | `VAL_DEV` | `splits/p2a_val_dev_manifest.tsv` | 250 | 874 | — | — | — | — | `ff267aad983f7a56ef93aa0f8a47578e4fffc0f18eb92b5ed405a9b37ff236c5` | `OPEN (CP1+)` | `pillar2a.n_val_nonvault_thinned` |
+| **P2A** (*C. vibrioides*, *V. natriegens*) | `VAULT_FINAL` | `splits/p2a_vault_final_manifest.tsv` (GSM IDs only) | — | not computed (sealed) | — | — | — | — | `68f3bb5e5bf08108129ba217a84501f1750a5c52dff71d6026db5bfc127c6f77` | **`SEALED (POST-CP3)`** | — |
+| **P2B** (`GSE154522` `ΔTE_NusA`, blocks `mod 5 ∈ {0,1}`) | `DEV` | `splits/p2b_dev_manifest.tsv` | 5000 (rule unsatisfied) | 201 | 0.2067 [0.042737] | 0.15176 / 0.4626 | DROP_N_LT_500 | **ABORT (dropped before CP1)** | `9ea87def6a6f367ba16a60b0eeed3ca2bfc2856a40f51130c9a6875cd9c5c39c` | `OPEN (CP0)` | `pillar2b` |
+| **P2B** (`GSE154522` `mod 5 == 2`) | `VAL_DEV` | `splits/p2b_val_dev_manifest.tsv` | 5000 | 88 | — | — | — | — | `6df6a86e11be0d0304ca399afe34a561c404ca97961dd6656708c79ac1eb8ee9` | `OPEN (CP1+)` | `pillar2b.n_val_thinned` |
+| **P2B** (*B. subtilis* blocks `mod 5 ∈ {3,4}`) | `VAULT_FINAL` | `splits/p2b_vault_final_manifest.tsv` (block rule only) | — | not computed (sealed) | — | — | — | — | `0875229b8e0af014e51af7c71142763dca0d43f33187e1226b1f6e366b418360` | **`SEALED (POST-CP3)`** | — |
+
+Pillar 1 `VAL_DEV` holds Arm 1B rows only: no `DC3000` Type I motif rows for Arm 1A replication were defined in `CP0`.
+<!-- REGISTRY:END -->
 
 ---
 

@@ -1,0 +1,255 @@
+{
+  "generated_utc": "2026-12-02T11:18:18Z",
+  "elapsed_sec": 294.69,
+  "pillar1": {
+    "masks": {
+      "Psph": {
+        "length": 5928787,
+        "frac_k50_unique": 0.964,
+        "frac_gff_repeat": 0.0347
+      },
+      "k12": {
+        "length": 4641652,
+        "frac_k50_unique": 0.9775,
+        "frac_gff_repeat": 0.02
+      },
+      "DC3000": {
+        "length": 6397126,
+        "frac_k50_unique": 0.9548,
+        "frac_gff_repeat": 0.0453
+      }
+    },
+    "arm_1a_Psph_CAGCN6CTC": {
+      "n_raw_motifs": 1400,
+      "n_mask_pass": 1362,
+      "n_cov10_duplexes": 1362,
+      "acf": {
+        "64": {
+          "n_pairs": 8,
+          "acf": 0.39359
+        },
+        "100": {
+          "n_pairs": 15,
+          "acf": -0.02872
+        },
+        "250": {
+          "n_pairs": 50,
+          "acf": -0.28467
+        },
+        "500": {
+          "n_pairs": 96,
+          "acf": -0.0681
+        },
+        "1000": {
+          "n_pairs": 182,
+          "acf": 0.04219
+        },
+        "2500": {
+          "n_pairs": 416,
+          "acf": 0.0594
+        },
+        "5000": {
+          "n_pairs": 812,
+          "acf": 0.0012
+        }
+      },
+      "d_thin_bp": 100,
+      "n_dev_thinned": 1337,
+      "scan_tier": "order1_and_1df_only",
+      "mean_wt_frac": 0.9011,
+      "mean_ydiff": 0.847,
+      "mean_yko_diff": 0.0053,
+      "sd_ydiff": 0.0969,
+      "pacbio_smrt_present_n": 1336,
+      "pacbio_smrt_missing_frac": 0.0007,
+      "mde_80_order1": 0.02403,
+      "mde_80_order2": 0.06355,
+      "abort_triggered": false
+    },
+    "arm_1b_audit_caller_WGA": {
+      "k12_fit_unthinned_n": 578574,
+      "k12_occupied_9mers": 62119,
+      "k12_prior_mean_wga": 0.05447,
+      "baseline_9mer_r2_Psph_DEV": 0.01346,
+      "baseline_9mer_r2_DC3000_VAL": 0.00803,
+      "acf_Psph_resid": {
+        "32": {
+          "n_pairs": 9,
+          "acf": 0.20537
+        },
+        "100": {
+          "n_pairs": 32679,
+          "acf": 0.01297
+        },
+        "250": {
+          "n_pairs": 56785,
+          "acf": 0.02646
+        },
+        "500": {
+          "n_pairs": 109282,
+          "acf": 0.01905
+        },
+        "1000": {
+          "n_pairs": 215240,
+          "acf": 0.01282
+        },
+        "2500": {
+          "n_pairs": 530081,
+          "acf": 0.01261
+        },
+        "5000": {
+          "n_pairs": 958847,
+          "acf": 0.00784
+        }
+      },
+      "d_thin_bp": 100,
+      "n_dev_thinned": 54775,
+      "n_val_thinned": 58274,
+      "scan_tier": "order1_order2_order3(min_exp=5)",
+      "sd_resid_dev": 0.12666,
+      "mde_80_order1": 0.00477,
+      "mde_80_order2": 0.01281,
+      "abort_triggered": false
+    },
+    "manifests": {
+      "DEV": {
+        "path": "splits/p1_dev_manifest.tsv",
+        "sha256": "b460409425afc7e0dffd8ccc2de22f90785c0a85f9e1ca149d2a401aa5dcd7b8"
+      },
+      "VAL_DEV": {
+        "path": "splits/p1_val_dev_manifest.tsv",
+        "sha256": "cd3cb3f816c58d9121c22b1e97e26c334d50191adb3218a8c6198e021606ef9e"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p1_vault_final_manifest.tsv",
+        "sha256": "4049f4976c2c947bf84f9d3660dad9a287682fe3d2ec04a34bea6e47d837b22e"
+      }
+    }
+  },
+  "pillar2a": {
+    "masks": {
+      "NC_000913.2": {
+        "length": 4639675,
+        "frac_k50_unique": 0.9779,
+        "frac_gff_repeat": 0.028
+      },
+      "NC_000964.3": {
+        "length": 4215606,
+        "frac_k50_unique": 0.9861,
+        "frac_gff_repeat": 0.0144
+      }
+    },
+    "n_ec_peaks_masked": 1728,
+    "n_bs_nonvault_peaks_masked": 1145,
+    "acf_ec_te": {
+      "40": {
+        "n_pairs": 108,
+        "acf": 0.26045
+      },
+      "100": {
+        "n_pairs": 85,
+        "acf": -0.25563
+      },
+      "250": {
+        "n_pairs": 127,
+        "acf": -0.01792
+      },
+      "500": {
+        "n_pairs": 229,
+        "acf": 0.0281
+      },
+      "1000": {
+        "n_pairs": 461,
+        "acf": -0.07838
+      },
+      "2500": {
+        "n_pairs": 991,
+        "acf": -0.09529
+      },
+      "5000": {
+        "n_pairs": 1922,
+        "acf": -0.00361
+      }
+    },
+    "d_thin_bp": 250,
+    "n_dev_thinned": 1366,
+    "n_val_nonvault_thinned": 879,
+    "scan_tier": "order1_and_1df_only",
+    "sd_te_dev": 0.3945,
+    "mde_80_order1": 0.09775,
+    "mde_80_order2": 0.25919,
+    "manifests": {
+      "DEV": {
+        "path": "splits/p2a_dev_manifest.tsv",
+        "sha256": "a5e5489e2948171b7772ec2925d947b01e7876eda58bc9ab46abc554a25e46a6"
+      },
+      "VAL_DEV": {
+        "path": "splits/p2a_val_dev_manifest.tsv",
+        "sha256": "74db054f98f9a35ee0660336dcb5e065bab3de76d61d7c8999aa0573b1a310f4"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p2a_vault_final_manifest.tsv",
+        "sha256": "68f3bb5e5bf08108129ba217a84501f1750a5c52dff71d6026db5bfc127c6f77"
+      }
+    }
+  },
+  "pillar2b": {
+    "n_dev_pre_thin": 838,
+    "n_val_pre_thin": 290,
+    "acf_dte_dev": {
+      "40": {
+        "n_pairs": 103,
+        "acf": 0.15305
+      },
+      "100": {
+        "n_pairs": 67,
+        "acf": 0.23428
+      },
+      "250": {
+        "n_pairs": 228,
+        "acf": 0.18115
+      },
+      "500": {
+        "n_pairs": 379,
+        "acf": 0.20804
+      },
+      "1000": {
+        "n_pairs": 666,
+        "acf": 0.17489
+      },
+      "2500": {
+        "n_pairs": 1396,
+        "acf": 0.2349
+      },
+      "5000": {
+        "n_pairs": 2610,
+        "acf": 0.18938
+      }
+    },
+    "d_thin_bp": 5000,
+    "n_dev_thinned": 202,
+    "n_val_thinned": 88,
+    "scan_tier": "DROP_N_LT_500",
+    "sd_dte_dev": 0.207,
+    "mde_80_order1": 0.13125,
+    "mde_80_order2": 0.34649,
+    "abort_triggered": true,
+    "gse67058_nonvault_n": 818,
+    "gse67058_matched_n": 610,
+    "gse67058_dte_pearson_r": 0.5042,
+    "manifests": {
+      "DEV": {
+        "path": "splits/p2b_dev_manifest.tsv",
+        "sha256": "610ed787c301f3eb81b1a0ab810cf4989297d1611dc16cf8937486b8f1d42a6e"
+      },
+      "VAL_DEV": {
+        "path": "splits/p2b_val_dev_manifest.tsv",
+        "sha256": "6df6a86e11be0d0304ca399afe34a561c404ca97961dd6656708c79ac1eb8ee9"
+      },
+      "VAULT_FINAL": {
+        "path": "splits/p2b_vault_final_manifest.tsv",
+        "sha256": "0875229b8e0af014e51af7c71142763dca0d43f33187e1226b1f6e366b418360"
+      }
+    }
+  }
+}

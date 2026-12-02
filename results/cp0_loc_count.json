@@ -1,0 +1,43 @@
+{
+  "base_commit": "49efa3c",
+  "files": {
+    "bact_prep.py": {
+      "new_since_base": true,
+      "code_lines": 336
+    },
+    "gate3a_driver.py": {
+      "new_since_base": true,
+      "code_lines": 168
+    },
+    "cp0_null_panel.py": {
+      "new_since_base": true,
+      "code_lines": 606
+    },
+    "cp0_splits_and_power.py": {
+      "new_since_base": true,
+      "code_lines": 823
+    },
+    "cp0_baselines.py": {
+      "new_since_base": true,
+      "code_lines": 224
+    },
+    "cp0_verify_prep.py": {
+      "new_since_base": true,
+      "code_lines": 152
+    },
+    "cp0_fetch_data.py": {
+      "new_since_base": true,
+      "code_lines": 228
+    },
+    "cp0_write_registry.py": {
+      "new_since_base": true,
+      "code_lines": 70
+    },
+    "cp0_loc_count.py": {
+      "new_since_base": true,
+      "code_lines": 38
+    }
+  },
+  "core_stat_eval_loc_new": 2309,
+  "io_bookkeeping_loc_new": 336
+}

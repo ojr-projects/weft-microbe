@@ -1,0 +1,111 @@
+{
+  "generated_utc": "2026-12-02T11:50:43Z",
+  "k50_brute_force_Ecoli": {
+    "random": {
+      "n": 300,
+      "agree_with_brute_force": 300,
+      "n_flagged_unique": 292
+    },
+    "rRNA": {
+      "n": 300,
+      "agree_with_brute_force": 300,
+      "n_flagged_unique": 11
+    }
+  },
+  "mask_strictness_Ecoli": {
+    "A_centred_L31": {
+      "pass_preregistered_rule": 1105876,
+      "pass_neon_legacy_check": 1111310
+    },
+    "anchored_L41_A": {
+      "pass_preregistered_rule": 1105217,
+      "pass_neon_legacy_check": 1111017
+    },
+    "genomewide_L40_step40": {
+      "pass_preregistered_rule": 112196,
+      "pass_neon_legacy_check": 112761
+    }
+  },
+  "replichore": {
+    "S_coelicolor_72GC": {
+      "chrom": "NC_003888.3",
+      "length": 8667507,
+      "is_linear": true,
+      "dnaA_midpoint_ori": 4271762,
+      "frac_replichore0": 0.4928,
+      "n_replicons_in_assembly": 3
+    },
+    "E_coli_51GC": {
+      "chrom": "NC_000913.3",
+      "length": 4641652,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 3883027,
+      "frac_replichore0": 0.5,
+      "n_replicons_in_assembly": 1
+    },
+    "B_subtilis_43GC": {
+      "chrom": "NC_000964.3",
+      "length": 4215606,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 1079,
+      "frac_replichore0": 0.4998,
+      "n_replicons_in_assembly": 1
+    },
+    "C_difficile_29GC": {
+      "chrom": "NC_009089.1",
+      "length": 4290252,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 660,
+      "frac_replichore0": 0.4999,
+      "n_replicons_in_assembly": 2
+    },
+    "M_capricolum_24GC": {
+      "chrom": "NC_007633.1",
+      "length": 1010023,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 676,
+      "frac_replichore0": 0.4995,
+      "n_replicons_in_assembly": 1
+    },
+    "Psph": {
+      "chrom": "NC_005773.3",
+      "length": 5928787,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 1005,
+      "frac_replichore0": 0.4999,
+      "n_replicons_in_assembly": 3
+    },
+    "DC3000": {
+      "chrom": "NC_004578.1",
+      "length": 6397126,
+      "is_linear": false,
+      "dnaA_midpoint_ori": 1106,
+      "frac_replichore0": 0.4998,
+      "n_replicons_in_assembly": 3
+    }
+  },
+  "duplex_coordinates": {
+    "Psph_CAGCN6CTC": {
+      "n_motifs_plus_strand": 702,
+      "plus_call_present": 702,
+      "minus_call_present_at_+10": 0,
+      "minus_mean_pct_mod_at_+10": null,
+      "minus_call_present_at_+11": 702,
+      "minus_mean_pct_mod_at_+11": 85.76
+    },
+    "k12_GATC": {
+      "n_motifs_plus_strand": 19124,
+      "plus_call_present": 4861,
+      "minus_call_present_at_+1": 3635,
+      "minus_mean_pct_mod_at_+1": 6.13,
+      "minus_call_present_at_+2": 4875,
+      "minus_mean_pct_mod_at_+2": 24.93
+    }
+  },
+  "vault": {
+    "n_files_under_data": 377,
+    "vault_named_files": [],
+    "GSE154522_WT_1_coverage_records_skipped_by_guard": 647118,
+    "records_kept": 1271690
+  }
+}

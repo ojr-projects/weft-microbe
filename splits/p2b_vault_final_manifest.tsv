@@ -1,0 +1,2 @@
+chrom	block_size	boundary_buffer	vault_mod5	datasets	status
+NC_000964.3	100000	5000	3,4	GSE154522,GSE67058,GSE95211_Bsub	SEALED_BY_FIRST_LINE_GUARD

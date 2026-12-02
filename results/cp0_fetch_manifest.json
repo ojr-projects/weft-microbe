@@ -1,0 +1,450 @@
+{
+  "generated_utc": "2026-12-02T11:54:30Z",
+  "fetch_results": {
+    "refseq": [
+      {
+        "file": "Escherichia_coli_K12_MG1655.fna.gz",
+        "status": "cached",
+        "bytes": 1379902
+      },
+      {
+        "file": "Streptomyces_coelicolor_A3_2.gff.gz",
+        "status": "cached",
+        "bytes": 652554
+      },
+      {
+        "file": "Escherichia_coli_K12_MG1655.gff.gz",
+        "status": "cached",
+        "bytes": 387627
+      },
+      {
+        "file": "Bacillus_subtilis_168.gff.gz",
+        "status": "cached",
+        "bytes": 550736
+      },
+      {
+        "file": "Streptomyces_coelicolor_A3_2.fna.gz",
+        "status": "cached",
+        "bytes": 2532350
+      },
+      {
+        "file": "Bacillus_subtilis_168.fna.gz",
+        "status": "cached",
+        "bytes": 1248396
+      },
+      {
+        "file": "Clostridioides_difficile_630.fna.gz",
+        "status": "cached",
+        "bytes": 1214632
+      },
+      {
+        "file": "Mycoplasma_capricolum_ATCC_27343.fna.gz",
+        "status": "cached",
+        "bytes": 274838
+      },
+      {
+        "file": "Clostridioides_difficile_630.gff.gz",
+        "status": "cached",
+        "bytes": 342592
+      },
+      {
+        "file": "Mycoplasma_capricolum_ATCC_27343.gff.gz",
+        "status": "cached",
+        "bytes": 77777
+      },
+      {
+        "file": "Pseudomonas_syringae_1448A_Psph.gff.gz",
+        "status": "cached",
+        "bytes": 484300
+      },
+      {
+        "file": "Pseudomonas_syringae_1448A_Psph.fna.gz",
+        "status": "cached",
+        "bytes": 1799956
+      },
+      {
+        "file": "Pseudomonas_syringae_DC3000.gff.gz",
+        "status": "cached",
+        "bytes": 549502
+      },
+      {
+        "file": "NC_000913.2.fna",
+        "status": "cached",
+        "bytes": 4706030
+      },
+      {
+        "file": "Pseudomonas_syringae_DC3000.fna.gz",
+        "status": "cached",
+        "bytes": 1925701
+      },
+      {
+        "file": "NC_000913.2.ft.txt",
+        "status": "cached",
+        "bytes": 2222023
+      }
+    ],
+    "geo": [
+      {
+        "file": "GSE95211_RAW.tar",
+        "status": "cached",
+        "bytes": 258846720
+      },
+      {
+        "file": "GSE154522_RAW.tar",
+        "status": "cached",
+        "bytes": 115947520
+      },
+      {
+        "file": "GSE67058_terminators.txt.gz",
+        "status": "cached",
+        "bytes": 64989
+      }
+    ],
+    "zenodo_15165726": [
+      {
+        "file": "Psph_dhsdMSR_dorado.bed",
+        "status": "cached",
+        "bytes": 259321228
+      },
+      {
+        "file": "Psph_WT_dorado.bed",
+        "status": "cached",
+        "bytes": 263207170
+      },
+      {
+        "file": "Psph_WGA_Dorado.bed",
+        "status": "cached",
+        "bytes": 265096118
+      },
+      {
+        "file": "Psph_WT_SMRT.gff",
+        "status": "cached",
+        "bytes": 239204677
+      },
+      {
+        "file": "Psph_dhsdMSR_SMRT.gff",
+        "status": "cached",
+        "bytes": 236145685
+      },
+      {
+        "file": "Psph_WT_m6A.gff",
+        "status": "cached",
+        "bytes": 1621250
+      },
+      {
+        "file": "Psph_WGA_SMRT_6mA.gff",
+        "status": "cached",
+        "bytes": 662550
+      },
+      {
+        "file": "Psph_dhsdMSR_SMRT_m6A.gff",
+        "status": "cached",
+        "bytes": 982390
+      },
+      {
+        "file": "Psph_WGA_SMRT.gff",
+        "status": "cached",
+        "bytes": 295576077
+      },
+      {
+        "file": "k12_dorado.bed",
+        "status": "cached",
+        "bytes": 158893977
+      },
+      {
+        "file": "k12WGA_dorado.bed",
+        "status": "cached",
+        "bytes": 166975580
+      },
+      {
+        "file": "DC3000WT_Dorado.bed",
+        "status": "cached",
+        "bytes": 231914975
+      },
+      {
+        "file": "DC3000WT_SMRT_m6A.gff",
+        "status": "cached",
+        "bytes": 1703032
+      },
+      {
+        "file": "DC3000WT_SMRT.gff",
+        "status": "cached",
+        "bytes": 175441463
+      },
+      {
+        "file": "DC3000WGA_Dorado.bed",
+        "status": "cached",
+        "bytes": 231338735
+      }
+    ]
+  },
+  "n_failed": 0,
+  "inventory": [
+    {
+      "path": "data/geo/GSE154522/GSM4672499_WT_1_final_coverage.bedgraph.gz",
+      "bytes": 13370051
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672499_WT_1_final_peaks.bedgraph.gz",
+      "bytes": 28277
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672500_dA_1_final_coverage.bedgraph.gz",
+      "bytes": 16366179
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672500_dA_1_final_peaks.bedgraph.gz",
+      "bytes": 34478
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672501_dG_1_final_coverage.bedgraph.gz",
+      "bytes": 12377032
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672501_dG_1_final_peaks.bedgraph.gz",
+      "bytes": 29459
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672502_dAdG_1_final_coverage.bedgraph.gz",
+      "bytes": 12489845
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672502_dAdG_1_final_peaks.bedgraph.gz",
+      "bytes": 25544
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672503_WT_2_final_coverage.bedgraph.gz",
+      "bytes": 13497725
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672503_WT_2_final_peaks.bedgraph.gz",
+      "bytes": 25403
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672504_dA_2_final_coverage.bedgraph.gz",
+      "bytes": 15978541
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672504_dA_2_final_peaks.bedgraph.gz",
+      "bytes": 22850
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672505_dG_2_final_coverage.bedgraph.gz",
+      "bytes": 14978144
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672505_dG_2_final_peaks.bedgraph.gz",
+      "bytes": 22046
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672506_dAdG_2_final_coverage.bedgraph.gz",
+      "bytes": 16657356
+    },
+    {
+      "path": "data/geo/GSE154522/GSM4672506_dAdG_2_final_peaks.bedgraph.gz",
+      "bytes": 24666
+    },
+    {
+      "path": "data/geo/GSE154522_RAW.tar",
+      "bytes": 115947520
+    },
+    {
+      "path": "data/geo/GSE67058_terminators.txt.gz",
+      "bytes": 64989
+    },
+    {
+      "path": "data/geo/GSE95211_RAW.tar",
+      "bytes": 258846720
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3f.wig.gz",
+      "bytes": 3995150
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3f_no_shadow.wig.gz",
+      "bytes": 4043644
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3r.wig.gz",
+      "bytes": 3855721
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_3r_no_shadow.wig.gz",
+      "bytes": 4082311
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5f.wig.gz",
+      "bytes": 3974743
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5f_no_shadow.wig.gz",
+      "bytes": 4022449
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5r.wig.gz",
+      "bytes": 3832501
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500127_Bacillus_subtilis_WT_Rend_seq_LB_25s_frag_pooled_5r_no_shadow.wig.gz",
+      "bytes": 4069817
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3f.wig.gz",
+      "bytes": 3422656
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3f_no_shadow.wig.gz",
+      "bytes": 3554136
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3r.wig.gz",
+      "bytes": 3497635
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_3r_no_shadow.wig.gz",
+      "bytes": 3724440
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5f.wig.gz",
+      "bytes": 3374538
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5f_no_shadow.wig.gz",
+      "bytes": 3462103
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5r.wig.gz",
+      "bytes": 3448473
+    },
+    {
+      "path": "data/geo/GSE95211_dev_val/GSM2500131_Escherichia_coli_WT_Rend_seq_MOPS_comp_25s_frag_pooled_5r_no_shadow.wig.gz",
+      "bytes": 3635600
+    },
+    {
+      "path": "data/refseq/Bacillus_subtilis_168.fna.gz",
+      "bytes": 1248396
+    },
+    {
+      "path": "data/refseq/Bacillus_subtilis_168.gff.gz",
+      "bytes": 550736
+    },
+    {
+      "path": "data/refseq/Clostridioides_difficile_630.fna.gz",
+      "bytes": 1214632
+    },
+    {
+      "path": "data/refseq/Clostridioides_difficile_630.gff.gz",
+      "bytes": 342592
+    },
+    {
+      "path": "data/refseq/Escherichia_coli_K12_MG1655.fna.gz",
+      "bytes": 1379902
+    },
+    {
+      "path": "data/refseq/Escherichia_coli_K12_MG1655.gff.gz",
+      "bytes": 387627
+    },
+    {
+      "path": "data/refseq/Mycoplasma_capricolum_ATCC_27343.fna.gz",
+      "bytes": 274838
+    },
+    {
+      "path": "data/refseq/Mycoplasma_capricolum_ATCC_27343.gff.gz",
+      "bytes": 77777
+    },
+    {
+      "path": "data/refseq/NC_000913.2.fna",
+      "bytes": 4706030
+    },
+    {
+      "path": "data/refseq/NC_000913.2.ft.txt",
+      "bytes": 2222023
+    },
+    {
+      "path": "data/refseq/Pseudomonas_syringae_1448A_Psph.fna.gz",
+      "bytes": 1799956
+    },
+    {
+      "path": "data/refseq/Pseudomonas_syringae_1448A_Psph.gff.gz",
+      "bytes": 484300
+    },
+    {
+      "path": "data/refseq/Pseudomonas_syringae_DC3000.fna.gz",
+      "bytes": 1925701
+    },
+    {
+      "path": "data/refseq/Pseudomonas_syringae_DC3000.gff.gz",
+      "bytes": 549502
+    },
+    {
+      "path": "data/refseq/Streptomyces_coelicolor_A3_2.fna.gz",
+      "bytes": 2532350
+    },
+    {
+      "path": "data/refseq/Streptomyces_coelicolor_A3_2.gff.gz",
+      "bytes": 652554
+    },
+    {
+      "path": "data/zenodo_15165726/DC3000WGA_Dorado.bed",
+      "bytes": 231338735
+    },
+    {
+      "path": "data/zenodo_15165726/DC3000WT_Dorado.bed",
+      "bytes": 231914975
+    },
+    {
+      "path": "data/zenodo_15165726/DC3000WT_SMRT.gff",
+      "bytes": 175441463
+    },
+    {
+      "path": "data/zenodo_15165726/DC3000WT_SMRT_m6A.gff",
+      "bytes": 1703032
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WGA_Dorado.bed",
+      "bytes": 265096118
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WGA_SMRT.gff",
+      "bytes": 295576077
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WGA_SMRT_6mA.gff",
+      "bytes": 662550
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WT_SMRT.gff",
+      "bytes": 239204677
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WT_dorado.bed",
+      "bytes": 263207170
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_WT_m6A.gff",
+      "bytes": 1621250
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_dhsdMSR_SMRT.gff",
+      "bytes": 236145685
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_dhsdMSR_SMRT_m6A.gff",
+      "bytes": 982390
+    },
+    {
+      "path": "data/zenodo_15165726/Psph_dhsdMSR_dorado.bed",
+      "bytes": 259321228
+    },
+    {
+      "path": "data/zenodo_15165726/k12WGA_dorado.bed",
+      "bytes": 166975580
+    },
+    {
+      "path": "data/zenodo_15165726/k12_dorado.bed",
+      "bytes": 158893977
+    }
+  ],
+  "total_bytes": 3099216565,
+  "vault_named_files_present": []
+}
