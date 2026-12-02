@@ -183,11 +183,20 @@ def load_nc000913_2() -> dict[str, RepliconMeta]:
     return {"NC_000913.2": rep}
 
 
-def load_bedmethyl_chrom(bed_path: Path, chrom_token: str, min_cov: int = 10) -> tuple[dict[int, tuple[float, float]], dict[int, tuple[float, float]]]:
-    """Load Dorado bedMethyl into (+ dict, - dict) mapping 0-based pos -> (frac_mod in [0,1], cov)."""
+def load_bedmethyl_chrom(
+    bed_path: Path, chrom_token: str, min_cov: int = 10, ref_seq: str | None = None
+) -> tuple[dict[int, tuple[float, float]], dict[int, tuple[float, float]]]:
+    """Load Dorado bedMethyl into (+ dict, - dict) mapping 0-based pos -> (frac_mod in [0,1], cov).
+
+    Steer 16 guard: when ref_seq is provided, verifies that every 6mA ('a') call matches 'A' on '+'
+    and 'T' on '-' in ref_seq (raises AssertionError if reference version mismatch detected).
+    """
     assert_not_vault_name(bed_path.name)
     pos_p: dict[int, tuple[float, float]] = {}
     pos_m: dict[int, tuple[float, float]] = {}
+    n_checked = 0
+    n_matched = 0
+    ref_len = len(ref_seq) if ref_seq is not None else 0
     with bed_path.open("rt", encoding="utf-8") as fh:
         for ln in fh:
             parts = ln.split("\t")
@@ -197,20 +206,44 @@ def load_bedmethyl_chrom(bed_path: Path, chrom_token: str, min_cov: int = 10) ->
             if cov < min_cov:
                 continue
             p0 = int(parts[1])
+            strand = parts[5]
+            if ref_seq is not None and parts[3] == "a":
+                n_checked += 1
+                expected = "A" if strand == "+" else "T"
+                if 0 <= p0 < ref_len and ref_seq[p0] == expected:
+                    n_matched += 1
             frac = float(parts[10]) / 100.0
-            if parts[5] == "+":
+            if strand == "+":
                 pos_p[p0] = (frac, cov)
-            elif parts[5] == "-":
+            elif strand == "-":
                 pos_m[p0] = (frac, cov)
+    if ref_seq is not None and n_checked > 0:
+        match_frac = n_matched / n_checked
+        if match_frac < 0.999:
+            raise AssertionError(
+                f"Steer 16 reference mismatch on {bed_path.name}: only {n_matched}/{n_checked} "
+                f"({match_frac:.4%}) 6mA calls match expected reference base (A on +, T on -)."
+            )
     return pos_p, pos_m
 
 
-def load_smrt_gff_chrom(gff_path: Path, chrom_token: str) -> tuple[dict[int, float], dict[int, float]]:
-    """Load PacBio ipdSummary GFF into (+ dict, - dict) mapping 0-based pos -> IPDRatio."""
+def load_smrt_gff_chrom(
+    gff_path: Path, chrom_token: str, ref_seq: str | None = None
+) -> tuple[dict[int, float], dict[int, float]]:
+    """Load PacBio ipdSummary GFF into (+ dict, - dict) mapping 0-based pos -> IPDRatio.
+
+    Steer 16 guard: when ref_seq is provided, verifies that the center base of the GFF context
+    (and 'A'/'T' for m6A features) matches ref_seq.
+    """
     assert_not_vault_name(gff_path.name)
     pos_p: dict[int, float] = {}
     pos_m: dict[int, float] = {}
     ipd_re = re.compile(r"IPDRatio=([0-9.]+)")
+    ctx_re = re.compile(r"context=([ACGTN]{41})")
+    n_checked = 0
+    n_matched = 0
+    ref_len = len(ref_seq) if ref_seq is not None else 0
+    comp = {"A": "T", "T": "A", "C": "G", "G": "C"}
     with gff_path.open("rt", encoding="utf-8") as fh:
         for ln in fh:
             if not ln or ln[0] == "#":
@@ -222,34 +255,52 @@ def load_smrt_gff_chrom(gff_path: Path, chrom_token: str) -> tuple[dict[int, flo
             if not m:
                 continue
             p0 = int(parts[3]) - 1
+            strand = parts[6]
+            if ref_seq is not None and 0 <= p0 < ref_len:
+                cm = ctx_re.search(parts[8])
+                if cm:
+                    center = cm.group(1)[20]
+                    if center in comp:
+                        n_checked += 1
+                        expected = center if strand == "+" else comp[center]
+                        if ref_seq[p0] == expected:
+                            n_matched += 1
             val = float(m.group(1))
-            if parts[6] == "+":
+            if strand == "+":
                 pos_p[p0] = val
-            elif parts[6] == "-":
+            elif strand == "-":
                 pos_m[p0] = val
+    if ref_seq is not None and n_checked > 0:
+        match_frac = n_matched / n_checked
+        if match_frac < 0.999:
+            raise AssertionError(
+                f"Steer 16 reference mismatch on {gff_path.name}: only {n_matched}/{n_checked} "
+                f"({match_frac:.4%}) SMRT calls match reference base."
+            )
     return pos_p, pos_m
 
 
 def analyze_pillar1(verif: dict[str, Any]) -> dict[str, Any]:
-    print("[CP0 P1] Loading Psph, k12, DC3000 RefSeq genomes & bact_k50_mask...")
+    print("[CP0 P1] Loading Psph, k12 (NC_000913.2 per Steer 16), DC3000 RefSeq genomes & bact_k50_mask...")
     g_psph = load_refseq_genome(DATA_DIR / "refseq/Pseudomonas_syringae_1448A_Psph.fna.gz", DATA_DIR / "refseq/Pseudomonas_syringae_1448A_Psph.gff.gz")
     m_psph = build_bact_k50_mask(g_psph)
     rep_psph = g_psph["NC_005773.3"]
 
-    g_k12 = load_refseq_genome(DATA_DIR / "refseq/Escherichia_coli_K12_MG1655.fna.gz", DATA_DIR / "refseq/Escherichia_coli_K12_MG1655.gff.gz")
+    # Steer 16 fix: Zenodo k12 bedMethyl files are aligned to NC_000913.2 (100% A/T match vs 29% on NC_000913.3).
+    g_k12 = load_nc000913_2()
     m_k12 = build_bact_k50_mask(g_k12)
-    rep_k12 = g_k12["NC_000913.3"]
+    rep_k12 = g_k12["NC_000913.2"]
 
     g_dc = load_refseq_genome(DATA_DIR / "refseq/Pseudomonas_syringae_DC3000.fna.gz", DATA_DIR / "refseq/Pseudomonas_syringae_DC3000.gff.gz")
     m_dc = build_bact_k50_mask(g_dc)
     rep_dc = g_dc["NC_004578.1"]
 
     zdir = DATA_DIR / "zenodo_15165726"
-    print("[CP0 P1] Loading Psph WT / WGA / dhsdMSR Dorado & PacBio SMRT...")
-    psph_wt_p, psph_wt_m = load_bedmethyl_chrom(zdir / "Psph_WT_dorado.bed", "NC_005773.3")
-    psph_wga_p, psph_wga_m = load_bedmethyl_chrom(zdir / "Psph_WGA_Dorado.bed", "NC_005773.3")
-    psph_ko_p, psph_ko_m = load_bedmethyl_chrom(zdir / "Psph_dhsdMSR_dorado.bed", "NC_005773.3")
-    smrt_wt_p, smrt_wt_m = load_smrt_gff_chrom(zdir / "Psph_WT_SMRT.gff", "NC_005773.3")
+    print("[CP0 P1] Loading Psph WT / WGA / dhsdMSR Dorado & PacBio SMRT (with Steer 16 base-match assertions)...")
+    psph_wt_p, psph_wt_m = load_bedmethyl_chrom(zdir / "Psph_WT_dorado.bed", "NC_005773.3", ref_seq=rep_psph.seq)
+    psph_wga_p, psph_wga_m = load_bedmethyl_chrom(zdir / "Psph_WGA_Dorado.bed", "NC_005773.3", ref_seq=rep_psph.seq)
+    psph_ko_p, psph_ko_m = load_bedmethyl_chrom(zdir / "Psph_dhsdMSR_dorado.bed", "NC_005773.3", ref_seq=rep_psph.seq)
+    smrt_wt_p, smrt_wt_m = load_smrt_gff_chrom(zdir / "Psph_WT_SMRT.gff", "NC_005773.3", ref_seq=rep_psph.seq)
 
     # Arm 1A: Psph Type I hsdMSR bipartite motif C[m6A]GCNNNNNNCTC (opposite strand G[m6A]GNNNNNNGCTG at +9)
     # Find both + and - occurrences on NC_005773.3, collapse each duplex to 1 row
@@ -339,7 +390,11 @@ def analyze_pillar1(verif: dict[str, Any]) -> dict[str, Any]:
     np.savez_compressed(
         CACHE_DIR / "cp0_rows_1a.npz",
         pos=pos_1a,
+        strand=np.array([r[1] for r in duplex_rows]),
         y=ydiff_1a,
+        y_wt=ywt_1a,
+        y_ko=np.array([r[4] for r in duplex_rows], dtype=np.float64),
+        smrt=np.array([np.nan if r[5] is None else float(r[5]) for r in duplex_rows], dtype=np.float64),
         win=np.array([_win_1a(r[0], r[1]) for r in duplex_rows]),
         strata=assign_strata(rep_psph, pos_1a),
         kept=kept_1a,
@@ -347,9 +402,9 @@ def analyze_pillar1(verif: dict[str, Any]) -> dict[str, Any]:
     )
 
     # Arm 1B: Fit out-of-strain 9-mer empirical-Bayes lookup on ALL unthinned k12 WGA A-sites
-    print("[CP0 P1] Fitting out-of-strain 9-mer EB lookup on k12 WGA -> testing residuals on Psph & DC3000 WGA...")
-    k12_wga_p, k12_wga_m = load_bedmethyl_chrom(zdir / "k12WGA_dorado.bed", "NC_000913")
-    dc_wga_p, dc_wga_m = load_bedmethyl_chrom(zdir / "DC3000WGA_Dorado.bed", "NC_004578.1")
+    print("[CP0 P1] Fitting out-of-strain 9-mer EB lookup on k12 WGA (NC_000913.2) -> testing residuals on Psph & DC3000 WGA...")
+    k12_wga_p, k12_wga_m = load_bedmethyl_chrom(zdir / "k12WGA_dorado.bed", "NC_000913", ref_seq=rep_k12.seq)
+    dc_wga_p, dc_wga_m = load_bedmethyl_chrom(zdir / "DC3000WGA_Dorado.bed", "NC_004578.1", ref_seq=rep_dc.seq)
 
     def extract_a_9mer_idx(seq_s: str, pos0: int, strand: str) -> int | None:
         if pos0 < 15 or pos0 + 16 > len(seq_s):
@@ -417,14 +472,28 @@ def analyze_pillar1(verif: dict[str, Any]) -> dict[str, Any]:
     mde_1b = mde_pair(len(kept_1b_dev), sd_1b_dev, 22, 407)
     mde_1b_o1 = mde_1b["mde_80_order1"]
 
+    np.save(CACHE_DIR / "cp0_arm1b_k12_lookup9.npy", lookup_9)
     np.savez_compressed(
         CACHE_DIR / "cp0_rows_1b.npz",
         pos=p1b_pos,
         y=p1b_res,
+        y_raw=p1b_y,
+        yhat_9mer=p1b_y - p1b_res,
         win=np.array([rep_psph.seq[int(p) - 15 : int(p) + 16] for p in p1b_pos]),
         strata=assign_strata(rep_psph, p1b_pos),
         kept=kept_1b_dev,
         chrom_len=rep_psph.length,
+    )
+    np.savez_compressed(
+        CACHE_DIR / "cp0_rows_1b_val.npz",
+        pos=dc_pos,
+        y=dc_res,
+        y_raw=dc_y,
+        yhat_9mer=dc_y - dc_res,
+        win=np.array([rep_dc.seq[int(p) - 15 : int(p) + 16] for p in dc_pos]),
+        strata=assign_strata(rep_dc, dc_pos),
+        kept=kept_1b_val,
+        chrom_len=rep_dc.length,
     )
 
     # Write Pillar 1 deterministic manifests
@@ -453,7 +522,7 @@ def analyze_pillar1(verif: dict[str, Any]) -> dict[str, Any]:
     vault_m.write_text("\n".join(v_lines) + "\n", encoding="utf-8")
 
     return {
-        "masks": {"Psph": m_psph.get("NC_005773.3"), "k12": m_k12.get("NC_000913.3"), "DC3000": m_dc.get("NC_004578.1")},
+        "masks": {"Psph": m_psph.get("NC_005773.3"), "k12": m_k12.get("NC_000913.2"), "DC3000": m_dc.get("NC_004578.1")},
         "arm_1a_Psph_CAGCN6CTC": {
             "n_raw_motifs": n_raw_motifs,
             "n_mask_pass": n_mask_pass,
@@ -620,11 +689,22 @@ def analyze_pillar2a() -> dict[str, Any]:
     np.savez_compressed(
         CACHE_DIR / "cp0_rows_2a.npz",
         pos=ec_pos,
+        strand=np.array([x[1] for x in ec_peaks]),
         y=ec_te,
         win=np.array([_win_3p(rep_ec, x[0], x[1]) for x in ec_peaks]),
         strata=assign_strata(rep_ec, ec_pos),
         kept=k_ec,
         chrom_len=rep_ec.length,
+    )
+    np.savez_compressed(
+        CACHE_DIR / "cp0_rows_2a_val.npz",
+        pos=bs_pos,
+        strand=np.array([x[1] for x in bs_peaks]),
+        y=bs_te,
+        win=np.array([_win_3p(rep_bs, x[0], x[1]) for x in bs_peaks]),
+        strata=assign_strata(rep_bs, bs_pos),
+        kept=k_bs,
+        chrom_len=rep_bs.length,
     )
 
     dev_m = SPLITS_DIR / "p2a_dev_manifest.tsv"

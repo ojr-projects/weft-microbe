@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-02T11:50:43Z",
+  "generated_utc": "2026-12-02T15:23:07Z",
   "k50_brute_force_Ecoli": {
     "random": {
       "n": 300,
@@ -94,16 +94,16 @@
       "minus_mean_pct_mod_at_+11": 85.76
     },
     "k12_GATC": {
-      "n_motifs_plus_strand": 19124,
-      "plus_call_present": 4861,
-      "minus_call_present_at_+1": 3635,
-      "minus_mean_pct_mod_at_+1": 6.13,
-      "minus_call_present_at_+2": 4875,
-      "minus_mean_pct_mod_at_+2": 24.93
+      "n_motifs_plus_strand": 19120,
+      "plus_call_present": 16897,
+      "minus_call_present_at_+1": 0,
+      "minus_mean_pct_mod_at_+1": null,
+      "minus_call_present_at_+2": 16896,
+      "minus_mean_pct_mod_at_+2": 91.33
     }
   },
   "vault": {
-    "n_files_under_data": 377,
+    "n_files_under_data": 380,
     "vault_named_files": [],
     "GSE154522_WT_1_coverage_records_skipped_by_guard": 647118,
     "records_kept": 1271690

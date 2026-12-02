@@ -1,10 +1,10 @@
 {
   "ninemer_eb_lookup": {
     "source": "results/cp0_splits_and_power.json -> pillar1.arm_1b_audit_caller_WGA",
-    "k12_fit_unthinned_n": 576317,
-    "k12_occupied_9mers": 62090,
-    "out_of_strain_r2_Psph_WGA_DEV": 0.01354,
-    "out_of_strain_r2_DC3000_WGA_VAL_DEV": 0.00796
+    "k12_fit_unthinned_n": 1972309,
+    "k12_occupied_9mers": 64649,
+    "out_of_strain_r2_Psph_WGA_DEV": 0.13734,
+    "out_of_strain_r2_DC3000_WGA_VAL_DEV": 0.12833
   },
   "trimer_dinuc_gc_null": {
     "per_genome": {
@@ -110,6 +110,6 @@
     }
   },
   "viennarna_version": "2.8.0",
-  "generated_utc": "2026-12-02T12:27:22Z",
-  "elapsed_sec": 42.4
+  "generated_utc": "2026-12-02T15:29:52Z",
+  "elapsed_sec": 65.3
 }

@@ -97,7 +97,7 @@ def duplex_checks() -> dict[str, Any]:
     out: dict[str, Any] = {}
     for lab, fna, contig, bed, motif, plus_off, minus_offs in (
         ("Psph_CAGCN6CTC", "Pseudomonas_syringae_1448A_Psph.fna.gz", "NC_005773.3", "Psph_WT_dorado.bed", r"(?=(CAGC[ACGT]{6}CTC))", 1, (10, 11)),
-        ("k12_GATC", "Escherichia_coli_K12_MG1655.fna.gz", "NC_000913", "k12_dorado.bed", r"(?=(GATC))", 1, (1, 2)),
+        ("k12_GATC", "NC_000913.2.fna", "NC_000913", "k12_dorado.bed", r"(?=(GATC))", 1, (1, 2)),
     ):
         seqs = load_fasta_gz(DATA / "refseq" / fna)
         seq = next(v for k, v in seqs.items() if k.startswith(contig))

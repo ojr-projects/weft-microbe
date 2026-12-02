@@ -155,3 +155,55 @@ Required: name the outcome and its source (a published efficiency table, verifie
 **Not read:** unchanged parts of `AGENTS.md` and `docs/META_PLAN.md`; `docs/DEV_INSIGHTS.md`, `CLAUDE.md`, `.gitignore`, `LICENSE`; anything in `WEFT` (unchanged since Pass 0).
 **Live checks I ran (read-only, nothing saved in the repo):** Zenodo record `15165726` metadata; first 1.5 KB of `Psph_WT_dorado.bed`, `Psph_WT_SMRT.gff`, `Psph_WT_m6A.gff`, `ecoli_WT_6mA.bed`, `k12_dorado.bed` (all development-split strains); GEO file lists for `GSE188366`, `GSE154522`, `GSE95211`; first lines and row count of `GSM5678284_WT_1_Term-ends.bedgraph.gz`. No vault-strain file was opened. I did not re-run the builder's script (it overwrites committed outputs) and did not run the `weft` binary.
 **Not verified by anyone yet:** pore chemistry of the Zenodo calls; reference assemblies for `ecoli`, `DC3000`, `BC`, `kp`; whether a published termination-efficiency table exists for `GSE188366`.
+
+---
+
+## Pass 2 — `CP0` fast summary audit (2026-12-02)
+
+**Requested by:** O.J.R., as a deliberately shortened pass so `CP1` kill gates can run quickly; full audit mode resumes at `CP1`.
+**Commit audited:** `weft-microbe` @ `b7d2ff0` (the `CP0` snapshot; `HANDOFF_CP0.md` carries a hash placeholder). Base `49efa3c`; the intermediate `0e70382` was not separately audited.
+**Who did what.** `CP0` was started by Neon and completed by a Claude Opus stand-in builder at O.J.R.'s request. This pass was carried out by a separate Claude Opus research subagent under my direction, and I re-ran two of its findings myself. Builder and auditor were therefore the same model family for this checkpoint; the cross-model property of the protocol does not hold for `CP0` and the process report should say so.
+**Single question asked:** is there anything in the `CP0` code or results that would make a `CP1` gate verdict wrong or uninterpretable?
+**Outcome:** `CP1` may start once Steers 16, 17 and 18 and the open part of Steer 3 are fixed. All four are small. Arm 1A is unaffected and can start immediately.
+
+### O.J.R. triage recorded for this pass (2026-12-02)
+
+- **Non-failing oracle-fail arms: waived by O.J.R.** Rationale given: the likelihood of a high-value biological discovery has dropped, so speed to the `CP1` kill gates takes priority. Covers `--no-center-strata` not failing, shifted overlapping windows not failing, and the unthinned real-outcome null not failing. Not investigated in this pass and not to be re-raised. The corresponding requirements inside Steers 1, 2 and 14 are treated as `[WAIVED — O.J.R.]`.
+- **Not yet ruled on by O.J.R.:** the debt-cap overrun reported in `AUDIT_STATE.md` (6 non-exempt new estimators against a cap of 2; 2,309 lines of statistical code against 500), and the use of `VAL_DEV` during `CP0`. My view on the second: reading `VAL_DEV` for row counts, one baseline R² and one sanity correlation is within its stated role and needs no action.
+
+**Evidence marks.** `[me]` I ran or read it myself in this pass. `[agent]` measured by the audit subagent, not repeated by me. `[handoff]` builder's claim, accepted without re-check in this fast pass.
+
+### Prior steers
+
+| Steer | Status after Pass 2 | Basis |
+|---|---|---|
+| 1 | `VERIFIED_CLOSED (Fable)`, oracle-arm part waived by O.J.R. | Passing arm holds per order: 0 of 129 cells inflated, pooled rates 0.043–0.058 at 2,000 replicates per pooled cell `[me, from JSON]`. Dropped-strata arms fail as required. Note: the passing-arm null assigns random values independent of sequence, so it shows the binary's permutation is valid, not that masking, thinning or strata are needed `[agent]`. |
+| 2 | `VERIFIED_CLOSED (Fable)`, overlap part waived by O.J.R. | Duplex collapse implemented; duplicated-strand arm fails as required (0.163) `[agent]`. The +11 strand-partner fix is correct for the motif and the data (702/702) `[agent]`. |
+| 3 | `OPEN` `[BLOCKING]` | Driver permutes terminator vs background labels within strata with one max-T over the three contrasts, as pre-registered `[agent]`. **Still open:** the antisense window is undefined, and the two candidate definitions give opposite answers. An in-place complement turns every G·U into A·C, so the sign flip is guaranteed and proves nothing; a true reverse complement moves the stem out of the fixed band and the flip is not detected (p 0.124) `[agent]`. Because Sub-gate 3A failing kills Gate 3, fix the definition, or drop the antisense clause from the kill rule, before any terminator outcome is examined. Matched intergenic background windows for `CP1` are not yet coded. |
+| 4 | `OPEN`, downgraded to `[WORDING]` | Registry is script-written and all nine hashes verify; vault manifests hold keys and checksums only `[agent]`. **Residual:** `data/geo/GSE95211_RAW.tar` contains the 24 vault-species track files `[me]`. They were never extracted, but "never downloaded" in the handoff and scripts is false, and the vault check scans file names only so it cannot see inside the tar. Correct the wording. The Pillar 2A / 2B block-overlap point from Pass 1 is moot now that Sub-gate 3B is dropped. |
+| 5 | Not re-examined | Deferred to the full `CP1` audit. |
+| 6 | `OPEN`, not re-examined except extraction | Deferred to the full `CP1` audit. |
+| 10 | Accepted for now | Mask matches brute force on 600 of 600 windows `[handoff]`; not re-run. Guard placement: first statement inside the loop for the wig, bedGraph, peak and null-panel parsers; the Dorado and PacBio loaders check the file name before the loop, not inside it `[agent]`. Acceptable while vault strains are whole files that are not on disk. |
+| 14 | `VERIFIED_CLOSED (Fable)` for the rule; enforcement moved to Steer 17 | Thinning distance is chosen by a fixed rule and the abort rule fired honestly. The builder states the autocorrelation estimates rest on 6–114 pairs, so the chosen distances are mostly noise `[handoff]`; accepted under the waiver. |
+| 15 | `VERIFIED_CLOSED (Fable)` — moot | Sub-gate 3B abort genuinely triggered: no lag meets the rule and `N_dev` = 201 `[agent]`. 3B does not run at `CP1`. |
+
+### New steers
+
+**Steer 16 `[BLOCKING]` — Arm 1B's baseline is built on the wrong reference genome.**
+The `k12` call files are aligned to `NC_000913.2`; `pilot/cp0_splits_and_power.py:238-240` looks them up on `NC_000913.3`. Sampling every 40th row of `k12_dorado.bed`, the called base is the expected one (A on plus, T on minus) in 100% of 49,115 rows on version 2 and 29% on version 3 `[me]`. Sites that are not A are silently dropped, so the 9-mer table is fitted on about 576,000 rows of mostly wrong sequence context `[agent]`. Affected: the 9-mer baseline and its R² (0.01354, 0.00796), Arm 1B residuals, autocorrelation, thinning distance, `MDE_80%`, and the `ΔR² >= 0.01` pass test, which a broken baseline makes easy to pass. The "low `k12` methylation" note in the handoff is the same artefact: on version 2, `GATC` is about 91% methylated on both strands `[agent]`. `Psph` and `DC3000` match their references at 100% `[agent]`; Arm 1A is unaffected.
+Required: load version 2 for `k12`, add a called-base-matches-reference assertion to every call-file loader, and re-run the Pillar 1 `CP0` numbers before Arm 1B runs.
+
+**Steer 17 `[BLOCKING]` — Scan tiers are reported but not enforced, and Sub-gate 3C's rule contradicts its tier.**
+Arms 1A (`N` 1,211) and 2A (`N` 1,348) are assigned "order 1 and 1-df contrasts only". The tier exists only as a string in the output; nothing in code prevents `CP1` scanning order 2 or 3 `[agent]`. `ROADMAP.md` still words Sub-gate 3C as requiring an "interaction", which an order-1-only scan cannot produce `[agent]`.
+Required: have `CP1` code read the tier from the `CP0` output and refuse a wider scan, and reword the 3C (and 1A) pass rules to what the tier allows.
+
+**Steer 18 `[BLOCKING]` — Gate rules that count hits at any order run at about twice the stated error rate.**
+The binary calibrates each order separately. Counting a hit at either order gives a null rate of 0.091–0.110 `[me, from JSON]`. Arm 1B scans orders 1–3 at `N` = 54,392, but the null panel never tested order 3 or `N` above 2,000, so its real error rate is unmeasured `[agent]`.
+Required: divide the threshold by the number of orders scanned in each gate rule (or name one order in advance), and include a label-shuffled null at deployment `N` and order for Arm 1B in the `CP1` run.
+
+### Scope declaration
+
+**Read by me:** `docs/audit/HANDOFF_CP0.md` in full; `results/cp0_null_panel.json` (pooled passing-arm rates, oracle verdict fields), `results/cp0_splits_and_power.json` (Pillar 2B abort fields), `results/cp0_loc_count.json`; `pilot/cp0_splits_and_power.py` lines 232–242; vault-guard lines by search across `pilot/*.py`. I ran one check on `k12_dorado.bed` against both reference versions and listed the contents of `GSE95211_RAW.tar`.
+**Read by the audit subagent:** `HANDOFF_CP0.md`, `ROADMAP.md`, `pilot/gate3a_driver.py` in full; parts of `pilot/cp0_null_panel.py`, `pilot/cp0_splits_and_power.py`, `pilot/cp0_verify_prep.py`, `splits/SPLIT_PROTOCOL.md`, `AUDIT_STATE.md`, and all result JSONs. Its check scripts are outside the repo and not committed.
+**Not read by anyone in this pass:** `pilot/bact_prep.py`, `pilot/cp0_baselines.py` (body), `pilot/cp0_write_registry.py`, `pilot/cp0_loc_count.py`, `pilot/cp0_verify_datasets.py` and the `0e70382` document changes, the result Markdown files, `results/superseded_neon_draft/`, the `WEFT` Rust source.
+**Not checked:** the ten bug fixes other than the strand-partner fix; the baselines; the mask; Steers 5 and 6. These carry forward to the full `CP1` audit.

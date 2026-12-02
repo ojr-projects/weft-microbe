@@ -22,7 +22,7 @@
 ### Pillar 2A — Cross-Species RNA 3'-End Structure & `RNAfold` Residual Audit (`GEO GSE95211`, Species-Level Holdout, Same `Rend-seq` Assay)
 - **`DEV`:** *Escherichia coli* K-12 MG1655 (`GSM2500131`, full genome `NC_000913.3`).
 - **`VAL_DEV`:** *Bacillus subtilis* 168 (`GSM2500127`), **strictly restricted to non-vault blocks `block_id % 5 ∈ {0, 1, 2}`** (`block_id = floor(pos / 100_000)` on `NC_000964.3`, with 5-kb boundary buffers `pos % 100_000 ∈ [5_000, 95_000)`) so Pillar 2B's sealed *B. subtilis* `VAULT_FINAL` blocks (`mod 5 ∈ {3, 4}`) are **never** touched in Pillar 2A (Pass 1 Steer 4 fix).
-- **`VAULT_FINAL` (SEALED UNTIL `CP3` CLEARS):**
+- **`VAULT_FINAL` (SEALED UNTIL `CP3` CLEARS — archive `data/geo/GSE95211_RAW.tar` contains the 24 vault-species WIG files, which are NEVER extracted or opened):**
   - *Caulobacter vibrioides* (`GSM2971251`)
   - *Vibrio natriegens* (`GSM2971249`)
 
@@ -42,12 +42,12 @@ Sites on `NC_000964.3` are partitioned by **disjoint 100-kb genomic blocks** (`b
 *(Populated programmatically during `CP0` by `pilot/cp0_write_registry.py`; do not hand-edit the table between the markers.)*
 
 <!-- REGISTRY:BEGIN -->
-*Written by `pilot/cp0_write_registry.py` from `results/cp0_splits_and_power.json` (generated `2026-12-02T11:57:36Z`); hashes recomputed and checked against `splits/SHA256SUMS.txt`. `MDE_80%` is analytical, in outcome units, order 1 / order 2. Arm 1A PacBio `_SMRT.gff` missingness on thinned duplexes: `0.0` (`1211/1211` present).*
+*Written by `pilot/cp0_write_registry.py` from `results/cp0_splits_and_power.json` (generated `2026-12-02T15:23:02Z`); hashes recomputed and checked against `splits/SHA256SUMS.txt`. `MDE_80%` is analytical, in outcome units, order 1 / order 2. Arm 1A PacBio `_SMRT.gff` missingness on thinned duplexes: `0.0` (`1211/1211` present).*
 
 | Pillar / Arm | Split | Manifest | `d_thin` (bp) | Post-Filter $N$ | SD(y) [σ²(y)] | `MDE_80%` o1 / o2 | Scan tier | CP0 abort rule | SHA256 | Seal Status | Source (JSON) |
 |---|---|---|---:|---:|---:|---|---|---|---|---|---|
 | **P1 Arm 1A** (`Psph` `CAGCN6CTC` duplexes, `y_diff`) | `DEV` | `splits/p1_dev_manifest.tsv` (arm `1A_Psph_hsdMSR`) | 500 | 1211 | 0.0918 [0.008427] | 0.02762 / 0.08432 | order1_and_1df_only | continue | `2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae` | `OPEN (CP0)` | `pillar1.arm_1a_Psph_CAGCN6CTC` |
-| **P1 Arm 1B** (`Psph` WGA 9-mer residuals) | `DEV` | `splits/p1_dev_manifest.tsv` (arm `1B_Psph_WGA_A`) | 100 | 54392 | 0.12634 [0.0159627] | 0.00551 / 0.01709 | order1_order2_order3(min_exp=5) | continue | `2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae` | `OPEN (CP0)` | `pillar1.arm_1b_audit_caller_WGA` |
+| **P1 Arm 1B** (`Psph` WGA 9-mer residuals) | `DEV` | `splits/p1_dev_manifest.tsv` (arm `1B_Psph_WGA_A`) | 100 | 54392 | 0.12019 [0.0144456] | 0.00524 / 0.01626 | order1_order2_order3(min_exp=5) | continue | `2c831aec316d9050a808193b3c09167282e2d07e5f199f722aa097720482d4ae` | `OPEN (CP0)` | `pillar1.arm_1b_audit_caller_WGA` |
 | **P1 Arm 1B** (`DC3000` WGA 9-mer residuals) | `VAL_DEV` | `splits/p1_val_dev_manifest.tsv` | 100 | 57854 | — | — | — | — | `12380cfc24294cf2966c5a66b1a422e9277acb2fdf9cef7be9e95a95b705d484` | `OPEN (CP1+)` | `pillar1.arm_1b_audit_caller_WGA.n_val_thinned` |
 | **P1** (strains `BC`, `kp`) | `VAULT_FINAL` | `splits/p1_vault_final_manifest.tsv` (Zenodo keys + MD5 only) | — | not computed (sealed) | — | — | — | — | `4049f4976c2c947bf84f9d3660dad9a287682fe3d2ec04a34bea6e47d837b22e` | **`SEALED (POST-CP3)`** | — |
 | **P2A** (`GSE95211` *E. coli* 3'-ends, raw TE) | `DEV` | `splits/p2a_dev_manifest.tsv` | 250 | 1348 | 0.3941 [0.155311] | 0.11351 / 0.34757 | order1_and_1df_only | continue | `69be3bde0d53943a92ee7ef0477ca9369d599142edd3391707b1dfbb2ef61490` | `OPEN (CP0)` | `pillar2a` |

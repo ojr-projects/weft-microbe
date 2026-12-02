@@ -103,12 +103,12 @@ All sizes, file counts, contig names, column counts, and throughput numbers belo
 - **Arm 1A (Biological Flanking Epistasis, `weft continuous`, primary strain `Psph` `DEV`):**
   - Anchored on duplex-collapsed, `bact_k50_mask`-filtered, `d_thin`-thinned `Psph` Type I motif sites (`N_dev` tiering from §2A.3).
   - Run `weft continuous` on Dorado `y_diff = %mod_WT - %mod_WGA`, `Psph` knockout specificity check `y_ko = %mod_ΔhsdMSR - %mod_WGA`, and paired PacBio SMRT `IPDRatio` (reporting missingness across motif sites explicitly). *(`k12` has no PacBio file and does not enter Arm 1A replication; `DC3000` serves as `VAL_DEV` cross-platform replication only, with no knockout clause.)*
-  - **Pass (Arm 1A):** $\ge 3$ distinct flanking interaction offsets in `Psph` achieving `p_adj <= 0.05` on Dorado `y_diff` that (i) replicate in sign on PacBio SMRT (cross-platform effect-vector Pearson $r > 0.5$ and nominal $p \le 0.01$ on PacBio) AND (ii) attenuate by $> 80\%$ in $|\hat{\beta}|$ (or `p_adj > 0.05`) in `Psph ΔhsdMSR - WGA`.
+  - **Pass (Arm 1A, `order1_and_1df_only`, `alpha = 0.05`, Steer 17):** $\ge 3$ distinct flanking positions (`order 1`, `p_adj <= 0.05`) in `Psph` on Dorado `y_diff` that (i) replicate in sign on PacBio SMRT (cross-platform effect-vector Pearson $r > 0.5$ and nominal $p \le 0.01$ on PacBio) AND (ii) attenuate by $> 80\%$ in $|\hat{\beta}|$ (or `p_adj > 0.05`) in `Psph ΔhsdMSR - WGA`.
   - **Pivot Trigger:** If Arm 1A fails (or is dropped at `CP0` on `MDE_80%`), KILL biological MTase-flank claims and evaluate Arm 1B.
 - **Arm 1B (`audit-caller` Pivot, `weft continuous` on Out-of-Strain 9-mer Residuals):**
-  - **Baseline Fit:** Fit an A-centered 9-mer empirical-Bayes lookup (`[-4..+4]`, $4^8 = 65{,}536$ cells) on **all unthinned `bact_k50_mask`-passing `k12` WGA A-sites**.
-  - **Test Input:** Extract A-centered `[-15..+15]` windows on `d_thin`-thinned `Psph` WGA (`DEV`) and `DC3000` WGA (`VAL_DEV`), compute out-of-strain residuals `r_i = %mod_WGA - \hat{y}_{\text{9mer}}`, and run `weft continuous --drop-center --matched-offsets -4,-3,-2,-1,1,2,3,4` (testing strictly interactions with $\ge 1$ position outside `[-4..+4]`).
-  - **Pass (Arm 1B):** $\ge 2$ FWER-calibrated (`p_adj <= 0.05`) residual interactions on `Psph` WGA (`DEV`) replicating in sign on `DC3000` WGA (`VAL_DEV`) AND adding $\Delta R^2 \ge 0.01$ strictly held-out on `DC3000` WGA over the 9-mer baseline.
+  - **Baseline Fit:** Fit an A-centered 9-mer empirical-Bayes lookup (`[-4..+4]`, $4^8 = 65{,}536$ cells) on **all unthinned `bact_k50_mask`-passing `k12` WGA A-sites** aligned to `NC_000913.2` (Steer 16).
+  - **Test Input:** Extract A-centered `[-15..+15]` windows on `d_thin`-thinned `Psph` WGA (`DEV`) and `DC3000` WGA (`VAL_DEV`), compute out-of-strain residuals `r_i = %mod_WGA - \hat{y}_{\text{9mer}}`, and run `weft continuous --drop-center --matched-offsets -4,-3,-2,-1,1,2,3,4` (testing strictly terms with $\ge 1$ position outside `[-4..+4]`), dividing the `0.05` FWER cutoff by the number of orders scanned and running a deployment-`N` label-shuffled null (Steer 18).
+  - **Pass (Arm 1B):** $\ge 2$ FWER-calibrated (`p_adj <= 0.05 / n_orders`) residual terms on `Psph` WGA (`DEV`) replicating in sign on `DC3000` WGA (`VAL_DEV`) AND adding $\Delta R^2 \ge 0.01$ strictly held-out on `DC3000` WGA over the 9-mer baseline.
   - **Hard Kill (Gate 1):** If **both** Arm 1A and Arm 1B fail (or are dropped at `CP0`), **KILL Gate 1**.
 
 #### Gate 3 — Bacterial RNA 3'-End Structure, NusA Perturbation & `RNAfold` Audit (`GSE95211` + `GSE154522` + `GSE67058`)
@@ -123,19 +123,15 @@ All sizes, file counts, contig names, column counts, and throughput numbers belo
     2. **Signed `GU-vs-AC` Strandedness on $\mathcal{B}_{\text{on}}$:** $T_{\text{GU-AC}} = \frac{1}{|\mathcal{B}_{\text{on}}|} \sum_{(i,j)\in\mathcal{B}_{\text{on}}} \left(\delta_{ij}(\text{G,U}) + \delta_{ij}(\text{U,G}) - \delta_{ij}(\text{A,C}) - \delta_{ij}(\text{C,A})\right)$.
     3. **On- vs. Distance-Matched Off-Anti-Diagonal Enrichment:** $T_{\text{diag}} = \frac{1}{|\mathcal{B}_{\text{on}}|} \sum_{(i,j)\in\mathcal{B}_{\text{on}}} E_{\text{comp}}(i,j) - \sum_{d=5}^{24} w_d \frac{1}{|\mathcal{B}_{\text{off}}(d)|} \sum_{(i,j)\in\mathcal{B}_{\text{off}}(d)} E_{\text{comp}}(i,j)$.
   - **Exact Permutation Null:** Two-group within-stratum (`local_GC_bin × replichore`) Westfall–Young permutation (`R = 1,000`) shuffling the `terminator` vs. `bact_k50_mask`-matched `random_intergenic` group label across all three contrasts simultaneously.
-  - **Pass (Sub-gate 3A):**
-    1. Sense terminators vs. matched intergenic achieve `p_adj <= 0.05` (positive direction) on all three contrasts ($T_{\text{comp}}, T_{\text{GU-AC}}, T_{\text{diag}}$);
-    2. **Antisense-strand terminator windows** reverse sign on strandedness ($T_{\text{GU-AC}}^{\text{antisense}} < 0$, `p_adj <= 0.05` in negative direction; antisense is *not* required to fail `WC` complementarity since WC stems are symmetric on both strands);
-    3. **Split random-intergenic negative control** (random half A vs. random half B of matched intergenic windows) fails enrichment (`p_adj > 0.05`, calibrated FWER $\le 0.05$ verified in `CP0`);
-    4. Reported alongside a 1-line distinct-3-mer/dinucleotide + GC baseline.
-- **Sub-gate 3B (Single Pre-Registered Perturbation `ΔTE_NusA`, `GSE154522` + `GSE67058`, *B. subtilis* Non-Vault Blocks):**
-  - **Primary Outcome:** `ΔTE_NusA = TE_WT - TE_dA` derived from `GSE154522` paired `_final_coverage.bedgraph.gz` and `_final_peaks.bedgraph.gz` (`TE = 1 - cov_down / cov_up`), strictly on `DEV` blocks (`mod 5 ∈ {0, 1}`, 5-kb boundary buffers). *(No unadjusted multi-mutant shopping across `Δrho`/`ΔnusG`.)*
-  - **Baseline & Residualization:** Fit an `RNAfold` MFE + U-tract length/fraction (+ 3-mer/GC) baseline predicting `ΔTE_NusA` on `DEV` blocks; run `weft continuous` on the out-of-fold baseline residuals `r_i = ΔTE_NusA - \hat{y}_{\text{MFE+U}}` using `--exclude-offsets -8,-7,-6,-5,-4,-3,-2,-1,0` (excluding the canonical U-tract so known weak-U-tract effects cannot pass) and respecting §2A.3 `N_dev` order tiering.
-  - **Pass (Sub-gate 3B):** $\ge 1$ FWER-calibrated (`p_adj <= 0.05`) interaction on the MFE+U-tract residuals in `DEV` (`mod 5 ∈ {0, 1}`) that replicates in sign on `VAL_DEV` (`mod 5 == 2` in `GSE154522` and `GSE67058_terminators.txt.gz` `mod 5 ∈ {0, 1, 2}`) AND adds strictly held-out $\Delta R^2 \ge 0.02$ on `GSE154522` `VAL_DEV` blocks.
-- **Sub-gate 3C (`RNAfold` Residual Audit on Continuous `Rend-seq` TE, `GSE95211` `DEV` → `VAL_DEV`):**
-  - Fit `RNAfold` MFE + U-tract (+ 3-mer/GC) baseline predicting `TE` on `DEV` (*E. coli* `GSE95211`), run `weft continuous` on out-of-fold residuals, and evaluate strictly held-out $\Delta R^2$ on `VAL_DEV` (*B. subtilis* `GSE95211`, restricted to non-vault blocks `mod 5 ∈ {0, 1, 2}`).
-  - **Pass (Sub-gate 3C):** $\ge 1$ FWER-calibrated (`p_adj <= 0.05`) residual interaction adding $\Delta R^2 \ge 0.03$ strictly held-out on `VAL_DEV` (else drop the `RNAfold` residual-audit sub-claim).
-- **Hard Kill (Gate 3):** If Sub-gate 3A (positive control) fails OR both Sub-gate 3B and Sub-gate 3C fail (or are dropped at `CP0`), **KILL Gate 3**.
+  - **Pass (Sub-gate 3A, updated per Pass 2 Steer 3 before any terminator outcome is examined):**
+    1. Sense terminators vs. matched intergenic achieve `p_adj_pos <= 0.05` on all three contrasts ($T_{\text{comp}}, T_{\text{GU-AC}}, T_{\text{diag}}$);
+    2. **Split random-intergenic negative control** (random half A vs. random half B of matched intergenic windows) fails enrichment (`p_adj_pos > 0.05`, calibrated FWER $\le 0.05$ verified in `CP0`);
+    3. Reported alongside a 1-line distinct-3-mer/dinucleotide + GC baseline. *(The circular antisense sign-reversal clause is dropped from the kill rule per Pass 2 Steer 3; mirrored-band symmetry is reported descriptively only.)*
+- **Sub-gate 3B (Single Pre-Registered Perturbation `ΔTE_NusA`, `GSE154522` + `GSE67058`, *B. subtilis* Non-Vault Blocks):** **DROPPED AT `CP0`** by the pre-registered abort rule (ACF thinning rule unsatisfied across lags up to 5 kb; thinned `N_dev = 201 < 500`).
+- **Sub-gate 3C (`RNAfold` Residual Audit on Continuous `Rend-seq` TE, `GSE95211` `DEV` → `VAL_DEV`, `order1_and_1df_only`, `alpha = 0.05`, Steer 17):**
+  - Fit `RNAfold` MFE + U-tract (+ GC) baseline predicting `TE` on `DEV` (*E. coli* `GSE95211`), run `weft continuous --max-order 1` on out-of-fold residuals, and evaluate strictly held-out $\Delta R^2$ on `VAL_DEV` (*B. subtilis* `GSE95211`, restricted to non-vault blocks `mod 5 ∈ {0,1,2}`).
+  - **Pass (Sub-gate 3C):** $\ge 1$ FWER-calibrated (`order 1`, `p_adj <= 0.05`) flanking-position effect on MFE+U-tract residuals adding $\Delta R^2 \ge 0.03$ strictly held-out on `VAL_DEV` (else drop the `RNAfold` residual-audit sub-claim).
+- **Hard Kill (Gate 3):** If Sub-gate 3A (positive control) fails OR Sub-gate 3C fails, **KILL Gate 3**.
 
 ---
 

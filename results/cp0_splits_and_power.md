@@ -1,13 +1,13 @@
 # CP0 ACF Thinning, Post-Filter Power (`MDE_80%`) & Locked Split Manifests
 
-- **Generated (UTC):** `2026-12-02T11:57:36Z` | **Elapsed:** `212.89s`
+- **Generated (UTC):** `2026-12-02T15:23:02Z` | **Elapsed:** `242.87s`
 
 ## 1. Post-Filter Sample Size, Empirical ACF (`d_thin`), Variance & `MDE_80%`
 
 | Arm | `d_thin` (bp) | ACF rule met? | Post-Filter `N_dev` | `N_val` | Scan Tier | Empirical SD | `MDE_80%` o1 | `MDE_80%` o2 | o1 / o2 pre-fix formula | CP0 Abort? |
 |---|---:|---|---:|---:|---|---:|---:|---:|---|---|
 | **1A** (`Psph` `CAGCN6CTC` duplexes, `y_diff`) | 500 | `True` | 1211 | — | `order1_and_1df_only` | 0.0918 | 0.02762 | 0.08432 | 0.02392 / 0.06324 | `False` |
-| **1B** (`audit-caller` WGA 9-mer resids) | 100 | `True` | 54392 | 57854 | `order1_order2_order3(min_exp=5)` | 0.12634 | 0.00551 | 0.01709 | 0.00477 / 0.01282 | `False` |
+| **1B** (`audit-caller` WGA 9-mer resids) | 100 | `True` | 54392 | 57854 | `order1_order2_order3(min_exp=5)` | 0.12019 | 0.00524 | 0.01626 | 0.00454 / 0.0122 | `False` |
 | **2A** (`GSE95211` `Rend-seq` TE, raw) | 250 | `True` | 1348 | 874 | `order1_and_1df_only` | 0.3941 | 0.11351 | 0.34757 | 0.09831 / 0.26067 | `False` |
 | **2B** (`GSE154522` `ΔTE_NusA`) | 5000 | `False` | 201 | 88 | `DROP_N_LT_500` | 0.2067 | 0.15176 | 0.4626 | 0.13143 / 0.34695 | `True` |
 
@@ -21,7 +21,7 @@
 
 | Arm | lag 31 | lag 100 | lag 250 | lag 500 | lag 1000 | lag 2500 | lag 5000 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1B | 0.07836 (3975229, ±0.0005) | 0.02947 (12585641, ±0.00028) | 0.02403 (22866382, ±0.00021) | 0.02086 (23118258, ±0.00021) | 0.01648 (22970941, ±0.00021) | 0.01183 (23202166, ±0.00021) | 0.00839 (23333093, ±0.00021) |
+| 1B | 0.07839 (3975229, ±0.0005) | 0.026 (12585641, ±0.00028) | 0.02207 (22866382, ±0.00021) | 0.01935 (23118258, ±0.00021) | 0.01524 (22970941, ±0.00021) | 0.0109 (23202166, ±0.00021) | 0.00768 (23333093, ±0.00021) |
 
 | Arm | lag 40 | lag 100 | lag 250 | lag 500 | lag 1000 | lag 2500 | lag 5000 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -32,7 +32,7 @@
 
 - **Arm 1A PacBio `_SMRT.gff` missingness on `Psph` `CAGCN6CTC` duplexes:** `1211/1211` present (**missingness = `0.0`**); mean WT frac=`0.8883`, mean `y_diff`=`0.8195`, mean `y_ko`=`0.0073`; duplexes with both strands called: `1353/1353`.
 - **Arm 2B `d_thin` rule:** satisfied=`False`; unthinned reference `N=828`, `MDE_80%` o1=`0.06304` (not a licensed design: the pre-registered thinning rule has no solution).
-- **Arm 1B out-of-strain 9-mer baseline (`k12` fit on `576317` unthinned A-sites, `62090/65536` cells):** out-of-strain $R^2$ on `Psph` WGA = **`0.01354`**, on `DC3000` WGA = **`0.00796`**.
+- **Arm 1B out-of-strain 9-mer baseline (`k12` fit on `1972309` unthinned A-sites, `64649/65536` cells):** out-of-strain $R^2$ on `Psph` WGA = **`0.13734`**, on `DC3000` WGA = **`0.12833`**.
 - **Arm 2B `GSE154522` `ΔTE_NusA` vs published `GSE67058_terminators.txt.gz` (`Δ%T`) sanity check (non-vault blocks only):** matched `n=606`, Pearson $r$ = **`0.5062`**.
 
 ## 3. SHA256 Split Manifests (`splits/SHA256SUMS.txt`)

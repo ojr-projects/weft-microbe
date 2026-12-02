@@ -1,11 +1,11 @@
 # CP0 Trivial-Baseline Verification
 
-- **Written by:** `pilot/cp0_baselines.py` | generated `2026-12-02T12:27:22Z` | wall `42.4s` | ViennaRNA `2.8.0`
+- **Written by:** `pilot/cp0_baselines.py` | generated `2026-12-02T15:29:52Z` | wall `65.3s` | ViennaRNA `2.8.0`
 - No WEFT discovery contrast is run. Pillar 2 baselines use thinned `DEV` rows only.
 
 ## 1. 9-mer empirical-Bayes lookup (Arm 1B)
 
-Fitted on `576317` unthinned `k12` WGA A-sites (`62090/65536` cells). Out-of-strain R² on `Psph` WGA (`DEV`) = `0.01354`; on `DC3000` WGA (`VAL_DEV`) = `0.00796` (copied from `results/cp0_splits_and_power.json`).
+Fitted on `1972309` unthinned `k12` WGA A-sites (`64649/65536` cells). Out-of-strain R² on `Psph` WGA (`DEV`) = `0.13734`; on `DC3000` WGA (`VAL_DEV`) = `0.12833` (copied from `results/cp0_splits_and_power.json`).
 
 ## 2. One-line distinct-3-mer / dinucleotide + GC baseline (Gate 3A)
 
